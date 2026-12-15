@@ -1,7 +1,3 @@
-
--- CyberShield V2
--- Migration 0010: Incident SLA Tracking
-
 CREATE TABLE IF NOT EXISTS incident_slas (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
 

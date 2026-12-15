@@ -1,6 +1,4 @@
 
--- CyberShield V2 - Better Auth Schema
--- For SQLite / Cloudflare D1
 
 CREATE TABLE IF NOT EXISTS "user" (
   "id" TEXT PRIMARY KEY NOT NULL,

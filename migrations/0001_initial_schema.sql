@@ -1,6 +1,4 @@
 
--- CyberShield V2 Database Schema
--- Initial incident management tables
 
 PRAGMA foreign_keys = ON;
 

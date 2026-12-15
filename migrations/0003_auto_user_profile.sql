@@ -1,6 +1,4 @@
 
--- Automatically create a CyberShield profile
--- whenever Better Auth creates a new user.
 
 CREATE TRIGGER IF NOT EXISTS trg_auto_user_profile
 AFTER INSERT ON "user"
