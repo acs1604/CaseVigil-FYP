@@ -1,0 +1,211 @@
+.investigations-page .page-heading {
+  margin-bottom: 26px;
+}
+
+.investigations-page .page-content > .panel {
+  padding: 24px;
+  margin-bottom: 22px;
+  border-radius: 14px;
+}
+
+.investigations-page .page-content > .panel h2 {
+  margin: 0 0 10px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.investigations-page .page-content > .panel > p {
+  margin: 0 0 18px;
+  line-height: 1.6;
+}
+
+/* Assigned incident search and table */
+
+.investigations-page .ticket-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.investigations-page .ticket-toolbar input[type="search"] {
+  flex: 1;
+  min-width: 0;
+  min-height: 42px;
+}
+
+.investigations-page .incident-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.investigations-page .incident-table th {
+  padding: 13px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: left;
+}
+
+.investigations-page .incident-table td {
+  padding: 12px 14px;
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+.investigations-page .incident-table tbody tr {
+  transition: background-color 160ms ease;
+}
+
+.investigations-page .incident-table tbody tr:hover {
+  background: rgba(100, 135, 180, 0.07);
+}
+
+/* Investigation form */
+
+.investigations-page .investigation-panel .incident-form {
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.investigations-page .investigation-panel label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.investigations-page .investigation-panel select,
+.investigations-page .investigation-panel input,
+.investigations-page .investigation-panel textarea {
+  border-radius: 9px;
+  padding: 12px 14px;
+  font-size: 13px;
+}
+
+.investigations-page .investigation-panel textarea {
+  min-height: 90px;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.investigations-page .investigation-panel .primary-button,
+.investigations-page .investigation-panel .secondary-button {
+  min-height: 40px;
+  padding: 10px 16px;
+  border-radius: 8px;
+}
+
+/* Evidence table */
+
+.investigations-page .investigation-panel .table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+/* Responsive layout */
+
+@media (max-width: 650px) {
+  .investigations-page .page-content > .panel {
+    padding: 18px;
+  }
+
+  .investigations-page .ticket-toolbar {
+    flex-wrap: wrap;
+  }
+
+  .investigations-page .incident-table {
+    min-width: 700px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .investigations-page .incident-table tbody tr {
+    transition: none;
+  }
+}
+
+.investigations-page .investigation-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 9px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+/* Severity badges */
+
+.investigations-page .severity-critical {
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.14);
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+.investigations-page .severity-high {
+  color: #fdba74;
+  background: rgba(249, 115, 22, 0.14);
+  border-color: rgba(249, 115, 22, 0.3);
+}
+
+.investigations-page .severity-medium {
+  color: #fde68a;
+  background: rgba(234, 179, 8, 0.12);
+  border-color: rgba(234, 179, 8, 0.3);
+}
+
+.investigations-page .severity-low {
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.13);
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+.investigations-page .severity-unassessed {
+  color: #cbd5e1;
+  background: rgba(148, 163, 184, 0.14);
+  border-color: rgba(148, 163, 184, 0.3);
+}
+
+/* Status badges */
+
+.investigations-page .status-submitted {
+  color: #cbd5e1;
+  background: rgba(148, 163, 184, 0.14);
+  border-color: rgba(148, 163, 184, 0.3);
+}
+
+.investigations-page .status-review {
+  color: #fbbf24;
+  background: rgba(245, 158, 11, 0.13);
+  border-color: rgba(245, 158, 11, 0.3);
+}
+
+.investigations-page .status-assigned {
+  color: #93c5fd;
+  background: rgba(59, 130, 246, 0.14);
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+.investigations-page .status-investigating {
+  color: #c4b5fd;
+  background: rgba(139, 92, 246, 0.14);
+  border-color: rgba(139, 92, 246, 0.3);
+}
+
+.investigations-page .status-resolved {
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.13);
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+.investigations-page .status-closed {
+  color: #67e8f9;
+  background: rgba(6, 182, 212, 0.13);
+  border-color: rgba(6, 182, 212, 0.3);
+}
+
+/* Improve readability in light mode */
+
+[data-theme="light"] .investigations-page .investigation-badge {
+  filter: brightness(0.8);
+}

@@ -1,0 +1,178 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CaseVigil | Report Incident</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <script src="/js/theme.js" defer></script>
+    <link
+      rel="icon"
+      type="image/png"
+      href="/images/cybersecurity-threats.png"
+    />
+  </head>
+
+  <body>
+    <div class="app-layout">
+      <aside class="sidebar">
+        <div class="brand">
+          <img
+            src="/images/cybersecurity-threats.png"
+            alt="CaseVigil Shield"
+            class="brand-logo"
+          />
+          <div class="brand-text">
+            <h2>CaseVigil</h2>
+            <p>Incident Response System</p>
+          </div>
+        </div>
+
+        <nav class="navigation">
+          <a href="/index.html" class="nav-link">Dashboard</a>
+          <a href="/tickets.html" class="nav-link">My Tickets</a>
+          <a href="/report.html" class="nav-link active">Report Incident</a>
+          <a href="/scanner.html" class="nav-link"> Security Scanner </a>
+          <a href="/investigations.html" class="nav-link">Investigations</a>
+          <a href="/risk.html" class="nav-link">Risk Assessments</a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <p>CaseVigil</p>
+          <small>Cybersecurity Incident Response System</small>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div>CaseVigil / <strong>Report Incident</strong></div>
+        </header>
+
+        <div class="page-content">
+          <div class="page-heading">
+            <p class="eyebrow">INCIDENT REPORTING</p>
+            <h1>Report Incident</h1>
+            <p>Submit a cybersecurity incident for investigation.</p>
+          </div>
+
+          <section class="panel">
+            <h2>Incident Information</h2>
+
+            <form id="incident-form" class="incident-form">
+              <label>
+                Incident Title *
+                <input type="text" name="title" required maxlength="150" />
+              </label>
+
+              <label>
+                Incident Category *
+                <select name="category" required>
+                  <option value="PHISHING">Phishing</option>
+                  <option value="MALWARE">Malware</option>
+                  <option value="ACCOUNT_COMPROMISE">Account Compromise</option>
+                  <option value="UNAUTHORISED_ACCESS">
+                    Unauthorised Access
+                  </option>
+                  <option value="DATA_LEAKAGE">Data Leakage</option>
+                  <option value="SUSPICIOUS_NETWORK_ACTIVITY">
+                    Suspicious Network Activity
+                  </option>
+                  <option value="LOST_STOLEN_DEVICE">
+                    Lost or Stolen Device
+                  </option>
+                  <option value="OTHER">Other</option>
+                </select>
+              </label>
+
+              <label>
+                Incident Date and Time
+                <input type="datetime-local" name="incident_date" />
+              </label>
+
+              <label>
+                Affected Asset
+                <input type="text" name="affected_asset" maxlength="200" />
+              </label>
+
+              <label class="full-width">
+                Description *
+                <textarea
+                  name="description"
+                  rows="5"
+                  minlength="10"
+                  maxlength="5000"
+                  required
+                ></textarea>
+              </label>
+
+              <label class="full-width">
+                Observed Impact
+                <textarea
+                  name="observed_impact"
+                  rows="3"
+                  maxlength="1000"
+                ></textarea>
+              </label>
+
+              <label class="full-width">
+                Actions Already Taken
+                <textarea
+                  name="actions_taken"
+                  rows="3"
+                  maxlength="1000"
+                ></textarea>
+              </label>
+
+              <div class="full-width">
+                <label for="incident-evidence">
+                  Supporting Evidence (Optional)
+                </label>
+
+                <input
+                  type="file"
+                  id="incident-evidence"
+                  name="evidence"
+                  accept=".pdf,.png,.jpg,.jpeg,.txt"
+                  multiple
+                />
+
+                <p class="form-note">
+                  Attach up to 5 supporting evidence files. Supported formats:
+                  PDF, PNG, JPG, JPEG, TXT. Maximum size: 5 MB per file.
+                </p>
+
+                <div
+                  id="virustotal-consent-list"
+                  class="virustotal-consent-list"
+                  aria-live="polite"
+                ></div>
+
+                <p class="form-note">
+                  Optional VirusTotal analysis: You may authorize public
+                  submission separately for each attachment. VirusTotal may
+                  share submitted files with security researchers and partners.
+                  Do not authorize files containing confidential, personal, or
+                  restricted information unless you have permission. Files
+                  without consent remain private in CaseVigil and will not be
+                  publicly submitted to VirusTotal.
+                </p>
+              </div>
+
+              <div class="full-width">
+                <button type="submit" class="primary-button" disabled>
+                  Submit Incident
+                </button>
+
+                <p class="form-note">
+                  Review your incident details before submitting.
+                </p>
+              </div>
+            </form>
+          </section>
+        </div>
+      </main>
+    </div>
+    <script src="/js/session.js" defer></script>
+    <script src="/js/report.js" defer></script>
+  </body>
+</html>

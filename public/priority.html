@@ -1,0 +1,301 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>CaseVigil | Risk Prioritisation</title>
+
+    <link rel="stylesheet" href="/css/style.css" />
+    <script src="/js/theme.js" defer></script>
+    <link
+      rel="icon"
+      type="image/png"
+      href="/images/cybersecurity-threats.png"
+    />
+  </head>
+
+  <body class="priority-page">
+    <div class="app-layout">
+      <!-- Sidebar Navigation -->
+      <aside class="sidebar">
+        <div class="brand">
+          <img
+            src="/images/cybersecurity-threats.png"
+            alt="CaseVigil Shield"
+            class="brand-logo"
+          />
+
+          <div class="brand-text">
+            <h2>CaseVigil</h2>
+            <p>Incident Response System</p>
+          </div>
+        </div>
+
+        <nav class="navigation">
+          <a href="/index.html" class="nav-link"> Dashboard </a>
+
+          <a href="/tickets.html" class="nav-link"> My Tickets </a>
+
+          <a href="/report.html" class="nav-link"> Report Incident </a>
+
+          <a href="/scanner.html" class="nav-link"> Security Scanner </a>
+
+          <a href="/investigations.html" class="nav-link"> Investigations </a>
+
+          <a href="/risk.html" class="nav-link"> Risk Assessments </a>
+
+          <a href="/priority.html" class="nav-link active">
+            Risk Prioritisation
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <p>CaseVigil</p>
+          <small>Cybersecurity Incident Response System</small>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <span>CaseVigil / </span>
+            <strong>Risk Prioritisation</strong>
+          </div>
+        </header>
+
+        <div class="page-content">
+          <!-- Page Heading -->
+          <div class="page-heading">
+            <p class="eyebrow">SECURITY OPERATIONS</p>
+
+            <h1>Risk Prioritisation</h1>
+
+            <p>
+              Identify high-risk cybersecurity incidents, monitor response
+              urgency, and prioritise investigations using confirmed severity
+              and SLA deadlines.
+            </p>
+          </div>
+
+          <p
+            id="priority-page-message"
+            class="form-note"
+            role="status"
+            aria-live="polite"
+          >
+            Loading incident priorities...
+          </p>
+
+          <!-- Summary Statistics -->
+          <section class="stats-grid">
+            <div class="stat-card">
+              <h3>Critical Incidents</h3>
+              <strong id="priority-critical">â€”</strong>
+              <p>Incidents confirmed as critical</p>
+            </div>
+
+            <div class="stat-card">
+              <h3>High Risk</h3>
+              <strong id="priority-high">â€”</strong>
+              <p>Incidents confirmed as high severity</p>
+            </div>
+
+            <div class="stat-card">
+              <h3>Awaiting Assessment</h3>
+              <strong id="priority-unassessed">â€”</strong>
+              <p>Incidents without confirmed severity</p>
+            </div>
+
+            <div class="stat-card">
+              <h3>SLA Breached</h3>
+              <strong id="priority-breached">â€”</strong>
+              <p>Unresolved incidents past their deadline</p>
+            </div>
+          </section>
+
+          <!-- Prioritisation Queue -->
+          <section class="panel">
+            <h2>Incident Priority Queue</h2>
+
+            <p class="form-note">
+              Review reported incidents according to their confirmed risk
+              severity and applicable SLA deadlines.
+            </p>
+
+            <!-- Filters -->
+            <div class="priority-filters">
+              <!-- FR15: Incident Category Filter -->
+              <div>
+                <label for="priority-category-filter">
+                  <strong>Incident Category</strong>
+                </label>
+
+                <select
+                  id="priority-category-filter"
+                  name="priority-category-filter"
+                  class="form-control"
+                >
+                  <option value="ALL">All Categories</option>
+                </select>
+              </div>
+
+              <!-- FR15: Assigned Responder Filter -->
+              <div>
+                <label for="priority-responder-filter">
+                  <strong>Assigned Responder</strong>
+                </label>
+
+                <select
+                  id="priority-responder-filter"
+                  name="priority-responder-filter"
+                  class="form-control"
+                >
+                  <option value="ALL">All Responders</option>
+                  <option value="UNASSIGNED">Unassigned</option>
+                </select>
+              </div>
+              <div>
+                <label for="priority-sort">
+                  <strong>Sort Incidents By</strong>
+                </label>
+
+                <select
+                  id="priority-sort"
+                  name="priority-sort"
+                  class="form-control"
+                >
+                  <option value="risk" selected>Highest Risk First</option>
+
+                  <option value="sla">Nearest SLA Deadline</option>
+
+                  <option value="newest">Newest First</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="priority-severity-filter">
+                  <strong>Severity</strong>
+                </label>
+
+                <select
+                  id="priority-severity-filter"
+                  name="priority-severity-filter"
+                  class="form-control"
+                >
+                  <option value="ALL">All Severities</option>
+                  <option value="CRITICAL">Critical</option>
+                  <option value="HIGH">High</option>
+                  <option value="MEDIUM">Medium</option>
+                  <option value="LOW">Low</option>
+                  <option value="NOT_ASSESSED">Not Assessed</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="priority-status-filter">
+                  <strong>Incident Status</strong>
+                </label>
+
+                <select
+                  id="priority-status-filter"
+                  name="priority-status-filter"
+                  class="form-control"
+                >
+                  <option value="ALL">All Statuses</option>
+                  <option value="SUBMITTED">Submitted</option>
+                  <option value="UNDER_REVIEW">Under Review</option>
+                  <option value="ASSIGNED">Assigned</option>
+                  <option value="UNDER_INVESTIGATION">
+                    Under Investigation
+                  </option>
+                  <option value="RESOLVED">Resolved</option>
+                  <option value="CLOSED">Closed</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Queue Status -->
+            <p
+              id="priority-queue-message"
+              class="form-note"
+              role="status"
+              aria-live="polite"
+            >
+              Awaiting backend integration.
+            </p>
+
+            <!-- Incident Table -->
+            <div class="table-scroll">
+              <table class="incident-table">
+                <thead>
+                  <tr>
+                    <th>Priority</th>
+                    <th>Ticket</th>
+                    <th>Incident Title</th>
+                    <th>Confirmed Severity</th>
+                    <th>Status</th>
+                    <th>SLA Deadline</th>
+                    <th>SLA Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+
+                <tbody id="priority-incident-body">
+                  <!-- Populated by priority.js -->
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Risk Prioritisation Explanation -->
+          <section class="panel">
+            <h2>How Risk Prioritisation Works</h2>
+
+            <p class="form-note">
+              CaseVigil uses an explainable, rule-based risk assessment process.
+              Security Analysts review the suggested severity before confirming
+              the final classification.
+            </p>
+
+            <ol>
+              <li>
+                The system calculates a risk score using selected incident risk
+                factors.
+              </li>
+
+              <li>
+                A suggested severity is generated: Low, Medium, High, or
+                Critical.
+              </li>
+
+              <li>
+                The Security Analyst confirms or overrides the suggested
+                severity.
+              </li>
+
+              <li>
+                Incidents can be prioritised by confirmed severity or SLA
+                urgency.
+              </li>
+
+              <li>
+                Analysts assign incidents to Responders for investigation.
+              </li>
+            </ol>
+
+            <p class="form-note">
+              Unassessed incidents remain identifiable and require Analyst
+              review. Risk recommendations support human decisions rather than
+              replacing them.
+            </p>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script src="/js/session.js" defer></script>
+    <script src="/js/priority.js" defer></script>
+  </body>
+</html>

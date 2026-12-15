@@ -1,0 +1,470 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>CaseVigil | Risk Assessments</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <script src="/js/theme.js" defer></script>
+    <link
+      rel="icon"
+      type="image/png"
+      href="/images/cybersecurity-threats.png"
+    />
+  </head>
+
+  <body class="risk-page">
+    <div class="app-layout">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="brand">
+          <img
+            src="/images/cybersecurity-threats.png"
+            alt="CaseVigil Shield"
+            class="brand-logo"
+          />
+          <div class="brand-text">
+            <h2>CaseVigil</h2>
+            <p>Incident Response System</p>
+          </div>
+        </div>
+
+        <nav class="navigation" aria-label="Main navigation">
+          <a href="/index.html" class="nav-link">Dashboard</a>
+          <a href="/tickets.html" class="nav-link">My Tickets</a>
+          <a href="/report.html" class="nav-link">Report Incident</a>
+          <a href="/investigations.html" class="nav-link">Investigations</a>
+          <a href="/risk.html" class="nav-link active">Risk Assessments</a>
+          <a href="/priority.html" class="nav-link"> Risk Prioritisation </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <p>CaseVigil</p>
+          <small>Cybersecurity Incident Response System</small>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <header class="topbar">
+          <div>CaseVigil / <strong>Risk Assessments</strong></div>
+        </header>
+
+        <div class="page-content">
+          <div class="page-heading">
+            <p class="eyebrow">SECURITY OPERATIONS</p>
+            <h1>Risk Assessments</h1>
+            <p>
+              Evaluate cybersecurity incidents and determine their severity
+              using defined risk factors.
+            </p>
+          </div>
+
+          <!-- Assessment Form -->
+          <section class="panel">
+            <h2>Incident Risk Assessment</h2>
+            <p>
+              Select an incident and evaluate the factors contributing to its
+              potential impact.
+            </p>
+
+            <form id="risk-form" class="incident-form">
+              <!-- Incident Selection -->
+              <label class="full-width">
+                Select Incident *
+                <select name="incident_id" id="risk-incident" required disabled>
+                  <option value="">Loading incidents...</option>
+                </select>
+              </label>
+
+              <div class="full-width">
+                <button
+                  type="button"
+                  class="secondary-button"
+                  id="start-review"
+                  disabled
+                >
+                  Start Review
+                </button>
+
+                <p class="form-note" id="review-message">
+                  Select a submitted incident to begin review.
+                </p>
+              </div>
+
+              <!-- Original Incident Report -->
+              <section
+                id="incident-report-review"
+                class="full-width incident-report-review"
+                hidden
+              >
+                <h3>Original Incident Report</h3>
+
+                <p class="form-note">
+                  Review the Reporter's submission before assessing risk.
+                </p>
+
+                <div class="report-review-grid">
+                  <div>
+                    <strong>Ticket Number</strong>
+                    <p id="review-ticket">â€”</p>
+                  </div>
+
+                  <div>
+                    <strong>Incident Title</strong>
+                    <p id="review-title">â€”</p>
+                  </div>
+
+                  <div>
+                    <strong>Category</strong>
+                    <p id="review-category">â€”</p>
+                  </div>
+
+                  <div>
+                    <strong>Current Status</strong>
+                    <p id="review-status">â€”</p>
+                  </div>
+
+                  <div>
+                    <strong>Confirmed Severity</strong>
+                    <p id="review-confirmed-severity">Not Assessed</p>
+                  </div>
+
+                  <div>
+                    <strong>Incident Date</strong>
+                    <p id="review-date">â€”</p>
+                  </div>
+
+                  <div>
+                    <strong>Affected Asset</strong>
+                    <p id="review-asset">â€”</p>
+                  </div>
+
+                  <div>
+                    <strong>Reported At</strong>
+                    <p id="review-created">â€”</p>
+                  </div>
+                </div>
+
+                <div class="report-review-detail">
+                  <strong>Reporter's Description</strong>
+                  <p id="review-description">â€”</p>
+                </div>
+
+                <div class="report-review-detail">
+                  <strong>Observed Impact</strong>
+                  <p id="review-impact">â€”</p>
+                </div>
+
+                <div class="report-review-detail">
+                  <strong>Actions Already Taken</strong>
+                  <p id="review-actions">â€”</p>
+                </div>
+              </section>
+
+              <!-- Analyst Supporting Evidence and VirusTotal Review -->
+              <section
+                id="analyst-evidence-review"
+                class="incident-report-review full-width"
+                hidden
+              >
+                <h3>Supporting Evidence & Threat Analysis</h3>
+
+                <p class="form-note">
+                  Review uploaded evidence and VirusTotal detections before
+                  assessing the incident's risk.
+                </p>
+
+                <p id="analyst-evidence-message" role="status">
+                  Select an incident to view its supporting evidence.
+                </p>
+
+                <div class="table-scroll">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Filename</th>
+                        <th>File Type</th>
+                        <th>Size</th>
+                        <th>VirusTotal Result</th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+
+                    <tbody id="analyst-evidence-body"></tbody>
+                  </table>
+                </div>
+              </section>
+              <!-- Risk Factor Assessment Heading -->
+              <div class="full-width risk-factors-heading">
+                <div>
+                  <h3>Risk Factor Assessment</h3>
+                  <p>
+                    Evaluate the selected incident using the five risk factors
+                    below.
+                  </p>
+                </div>
+              </div>
+              <!-- Asset Criticality -->
+              <label>
+                Asset Criticality *
+                <select name="asset_criticality" required>
+                  <option value="LOW">Low</option>
+                  <option value="MEDIUM">Medium</option>
+                  <option value="HIGH">High</option>
+                  <option value="CRITICAL">Critical</option>
+                </select>
+              </label>
+
+              <!-- Credential Exposure -->
+              <label>
+                Credential Exposure
+                <select name="credential_exposure">
+                  <option value="false">No</option>
+                  <option value="true">Yes</option>
+                </select>
+              </label>
+
+              <!-- Sensitive Information Exposure -->
+              <label>
+                Sensitive Information Exposure
+                <select name="sensitive_information_exposure">
+                  <option value="false">No</option>
+                  <option value="true">Yes</option>
+                </select>
+              </label>
+
+              <!-- Operational Disruption -->
+              <label>
+                Operational Disruption
+                <select name="operational_disruption">
+                  <option value="false">No</option>
+                  <option value="true">Yes</option>
+                </select>
+              </label>
+
+              <!-- Active Threat -->
+              <label>
+                Active Threat
+                <select name="threat_active">
+                  <option value="false">No</option>
+                  <option value="true">Yes</option>
+                </select>
+              </label>
+
+              <!-- Calculate Risk -->
+              <div class="full-width">
+                <button
+                  type="submit"
+                  class="primary-button"
+                  id="risk-calculate"
+                  disabled
+                >
+                  Calculate Risk
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- Risk Calculation Result -->
+          <section class="panel risk-panel" id="risk-result" hidden>
+            <h2>Risk Assessment Result</h2>
+
+            <div class="risk-summary">
+              <div>
+                <p>Risk Score</p>
+                <strong id="risk-score">â€”</strong>
+              </div>
+
+              <div>
+                <p>Suggested Severity</p>
+                <strong id="suggested-severity">â€”</strong>
+              </div>
+            </div>
+
+            <h3>Contributing Factors</h3>
+            <ul id="risk-factors"></ul>
+          </section>
+
+          <!-- Analyst Decision -->
+          <section class="panel risk-panel" id="risk-decision" hidden>
+            <h2>Analyst Severity Decision</h2>
+
+            <p>
+              Confirm the suggested severity or override it with an appropriate
+              justification.
+            </p>
+
+            <div class="incident-form">
+              <label>
+                Confirmed Severity
+                <select id="confirmed-severity">
+                  <option value="LOW">Low</option>
+                  <option value="MEDIUM">Medium</option>
+                  <option value="HIGH">High</option>
+                  <option value="CRITICAL">Critical</option>
+                </select>
+              </label>
+
+              <label class="full-width">
+                Override Reason
+                <textarea
+                  id="override-reason"
+                  rows="3"
+                  maxlength="1000"
+                  placeholder="Required if severity differs from the suggested severity"
+                ></textarea>
+              </label>
+
+              <div class="full-width">
+                <button
+                  type="button"
+                  class="primary-button"
+                  id="save-risk"
+                  disabled
+                >
+                  Save Risk Assessment
+                </button>
+                <button
+                  type="button"
+                  class="secondary-button"
+                  id="reassess-risk"
+                  hidden
+                >
+                  Reassess Incident
+                </button>
+
+                <p class="form-note" id="risk-save-message" role="status">
+                  Complete the assessment to save the confirmed severity.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Responder Assignment -->
+          <section class="panel" id="assignment-panel">
+            <h2>Assign Incident to Responder</h2>
+
+            <p>
+              Assign an incident after completing its risk assessment. Only
+              incidents under review can be assigned.
+            </p>
+
+            <div class="incident-form">
+              <label class="full-width">
+                Incident
+                <select id="assignment-incident" disabled>
+                  <option value="">Loading incidents...</option>
+                </select>
+              </label>
+
+              <label class="full-width">
+                Available Responder
+                <select id="assignment-responder" disabled>
+                  <option value="">Loading Responders...</option>
+                </select>
+              </label>
+
+              <div class="full-width">
+                <button
+                  type="button"
+                  class="primary-button"
+                  id="assign-responder"
+                  disabled
+                >
+                  Assign Responder
+                </button>
+
+                <p class="form-note" id="assignment-message">
+                  Loading assignment information...
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Incident Closure -->
+          <section class="panel" id="closure-panel">
+            <h2>Incident Closure</h2>
+
+            <p>
+              Review resolved incidents and formally close them after verifying
+              the investigation outcome.
+            </p>
+
+            <div class="incident-form">
+              <label class="full-width">
+                Resolved Incident
+                <select id="closure-incident" disabled>
+                  <option value="">Loading resolved incidents...</option>
+                </select>
+              </label>
+
+              <div class="full-width">
+                <h3>Resolution Review</h3>
+
+                <p id="closure-severity">Severity: â€”</p>
+
+                <p><strong>Investigation Findings</strong></p>
+                <p id="closure-findings">Select an incident.</p>
+
+                <p><strong>Resolution Notes</strong></p>
+                <p id="closure-notes">Select an incident.</p>
+              </div>
+
+              <div class="reporter-summary-review">
+                <h3>Reporter Resolution Summary</h3>
+
+                <p id="closure-public-summary">
+                  Select a resolved incident to review its Reporter summary.
+                </p>
+
+                <p class="form-note" id="summary-approval-status">
+                  No summary selected.
+                </p>
+
+                <button
+                  type="button"
+                  class="primary-button"
+                  id="approve-summary"
+                  disabled
+                >
+                  Approve Reporter Summary
+                </button>
+
+                <p class="form-note" id="summary-approval-message"></p>
+              </div>
+
+              <div class="full-width">
+                <button
+                  type="button"
+                  class="primary-button"
+                  id="close-incident"
+                  disabled
+                >
+                  Close Incident
+                </button>
+
+                <button
+                  type="button"
+                  class="secondary-button"
+                  id="refresh-closure"
+                >
+                  Refresh
+                </button>
+
+                <p class="form-note" id="closure-message">
+                  Loading resolved incidents...
+                </p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+    <script src="/js/session.js" defer></script>
+    <script src="/js/risk.js" defer></script>
+    <script src="/js/assignment.js" defer></script>
+    <script src="/js/closure.js" defer></script>
+  </body>
+</html>

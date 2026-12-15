@@ -1,0 +1,819 @@
+.dashboard-page {
+  --dash-radius: 16px;
+  --dash-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+}
+
+/* Page header */
+
+.dashboard-page .page-heading {
+  margin-bottom: 28px;
+  padding: 8px 0;
+}
+
+.dashboard-page .page-heading h1 {
+  font-size: clamp(28px, 3vw, 36px);
+  font-weight: 750;
+  letter-spacing: -0.8px;
+  margin: 8px 0;
+}
+
+.dashboard-page .page-heading > p:last-child {
+  max-width: 680px;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+/* Existing incident summary cards */
+
+.dashboard-page .stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.dashboard-page .stat-card {
+  position: relative;
+  min-width: 0;
+  min-height: 160px;
+  padding: 22px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--dash-radius);
+  background: var(--color-surface);
+  box-shadow: var(--dash-shadow);
+  overflow: hidden;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease;
+}
+
+/* Colour indicator without overwhelming the design */
+
+.dashboard-page .stat-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #5b9cff;
+}
+
+.dashboard-page .stat-card:nth-child(1)::before {
+  background: #3b82f6;
+}
+
+.dashboard-page .stat-card:nth-child(2)::before {
+  background: #06b6d4;
+}
+
+.dashboard-page .stat-card:nth-child(3)::before {
+  background: #ef4444;
+}
+
+.dashboard-page .stat-card:nth-child(3) strong {
+  color: #f87171;
+}
+
+.dashboard-page .stat-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-accent);
+}
+
+.dashboard-page .stat-card h3 {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.dashboard-page .stat-card strong {
+  display: block;
+  font-size: clamp(30px, 3vw, 40px);
+  font-weight: 750;
+  letter-spacing: -1px;
+  line-height: 1.15;
+  margin: 18px 0 10px;
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.dashboard-page .stat-card p {
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+/* Common dashboard panels */
+
+.dashboard-page .page-content > .panel,
+.dashboard-page .analytics-grid > .panel {
+  border-radius: var(--dash-radius);
+  box-shadow: var(--dash-shadow);
+}
+
+.dashboard-page .panel h2 {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.25px;
+  margin-bottom: 12px;
+}
+
+.dashboard-page .panel > .form-note {
+  line-height: 1.6;
+}
+
+/* SLA Performance */
+
+.dashboard-page .sla-performance-panel {
+  margin-bottom: 28px;
+}
+
+/* Analytics sections */
+
+.dashboard-page .analytics-grid {
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.dashboard-page .analytics-grid > .panel {
+  min-width: 0;
+  padding: 22px;
+}
+
+.dashboard-page .analytics-chart {
+  padding-top: 18px;
+  gap: 18px;
+}
+
+.dashboard-page .chart-row {
+  grid-template-columns: minmax(105px, 145px) minmax(0, 1fr) 35px;
+  align-items: center;
+  gap: 14px;
+}
+
+.dashboard-page .chart-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.dashboard-page .chart-bar-track {
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(100, 135, 180, 0.17);
+  overflow: hidden;
+}
+
+.dashboard-page .chart-bar-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #3b82f6, #69b4ff);
+  transition: width 350ms ease;
+}
+
+.dashboard-page .chart-value {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Recent incidents */
+
+.dashboard-page #incident-priority-panel {
+  margin-bottom: 24px;
+}
+
+.dashboard-page #recent-incidents {
+  min-width: 0;
+}
+
+/* Dashboard Risk Prioritisation Controls */
+
+.dashboard-page #priority-controls:not([hidden]) {
+  margin: 12px 0 16px;
+}
+
+.dashboard-page .dashboard-priority-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.dashboard-page .dashboard-priority-toolbar label {
+  color: var(--color-text-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.dashboard-page #priority-sort {
+  width: 230px;
+  max-width: 100%;
+  min-height: 38px;
+  padding: 8px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.dashboard-page #priority-sort:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.dashboard-page #priority-controls > .form-note {
+  margin: 10px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+@media (max-width: 520px) {
+  .dashboard-page .dashboard-priority-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .dashboard-page #priority-sort {
+    width: 100%;
+  }
+}
+
+@media (max-width: 1250px) {
+  .dashboard-page .stats-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .dashboard-page .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-page .analytics-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .dashboard-page .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-page .stat-card {
+    min-height: 130px;
+  }
+
+  .dashboard-page .analytics-grid > .panel {
+    padding: 18px;
+  }
+
+  .dashboard-page .chart-row {
+    grid-template-columns: minmax(80px, 105px) minmax(0, 1fr) 30px;
+    gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-page .stat-card,
+  .dashboard-page .chart-bar-fill {
+    transition: none;
+  }
+}
+
+.dashboard-page .severity-chart .chart-row:nth-child(1) .chart-bar-fill {
+  background: #ef4444; /* Critical */
+}
+
+.dashboard-page .severity-chart .chart-row:nth-child(2) .chart-bar-fill {
+  background: #f97316; /* High */
+}
+
+.dashboard-page .severity-chart .chart-row:nth-child(3) .chart-bar-fill {
+  background: #eab308; /* Medium */
+}
+
+.dashboard-page .severity-chart .chart-row:nth-child(4) .chart-bar-fill {
+  background: #22c55e; /* Low */
+}
+
+.dashboard-page .severity-chart .chart-row:nth-child(5) .chart-bar-fill {
+  background: #64748b; /* Not Assessed */
+}
+
+/* Make chart rows easier to read */
+
+.dashboard-page .analytics-chart .chart-row {
+  padding: 7px 0;
+}
+
+.dashboard-page .analytics-chart .chart-value {
+  font-weight: 700;
+}
+
+.dashboard-page .analytics-grid .panel {
+  min-height: 300px;
+}
+
+.dashboard-page .status-donut-layout {
+  display: grid;
+  grid-template-columns: minmax(150px, 200px) minmax(0, 1fr);
+  align-items: center;
+  gap: 28px;
+  width: 100%;
+  padding: 12px 0;
+}
+
+.dashboard-page .status-donut {
+  width: 100%;
+  max-width: 200px;
+  aspect-ratio: 1;
+  position: relative;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin: 0 auto;
+}
+
+.dashboard-page .status-donut::before {
+  content: "";
+  position: absolute;
+  inset: 27%;
+  border-radius: 50%;
+  background: var(--color-surface);
+}
+
+.dashboard-page .status-donut-center {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.dashboard-page .status-donut-center strong {
+  font-size: 36px;
+  line-height: 1.1;
+  font-weight: 750;
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.dashboard-page .status-donut-center span {
+  margin-top: 5px;
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.dashboard-page .status-donut-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.dashboard-page .status-legend-item {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) 25px;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.dashboard-page .status-legend-indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.dashboard-page .status-legend-label {
+  color: var(--color-text-muted);
+}
+
+.dashboard-page .status-legend-value {
+  color: var(--color-text);
+  font-weight: 700;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 1250px) {
+  .dashboard-page .status-donut-layout {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 20px;
+  }
+
+  .dashboard-page .status-donut-legend {
+    width: 100%;
+    max-width: 280px;
+  }
+}
+
+@media (max-width: 900px) {
+  .dashboard-page .status-donut-layout {
+    grid-template-columns: minmax(150px, 200px) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .dashboard-page .status-donut-layout {
+    grid-template-columns: 1fr;
+  }
+}
+/* Incident Category Breakdown */
+
+.dashboard-page .category-chart-panel {
+  grid-column: 1 / -1;
+}
+
+.dashboard-page .category-chart {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 28px;
+  row-gap: 18px;
+}
+
+.dashboard-page .category-chart .chart-row {
+  min-width: 0;
+  padding: 8px 0;
+}
+
+.dashboard-page .category-chart .chart-bar-fill {
+  background: #38bdf8;
+}
+
+@media (max-width: 900px) {
+  .dashboard-page .category-chart {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dashboard-page #recent-incidents .table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+}
+
+.dashboard-page #recent-incidents .incident-table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+}
+
+.dashboard-page #recent-incidents .incident-table th {
+  padding: 12px 14px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  background: rgba(100, 135, 180, 0.08);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.dashboard-page #recent-incidents .incident-table td {
+  padding: 12px 14px;
+  font-size: 13px;
+  color: var(--color-text);
+  vertical-align: middle;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.dashboard-page #recent-incidents .incident-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.dashboard-page #recent-incidents .incident-table tbody tr:hover {
+  background: rgba(100, 135, 180, 0.08);
+}
+
+.dashboard-page .incident-ticket-cell {
+  font-weight: 700;
+  color: var(--color-accent) !important;
+  white-space: nowrap;
+}
+
+.dashboard-page .incident-title-cell {
+  font-weight: 500;
+  min-width: 150px;
+  overflow-wrap: anywhere;
+}
+
+/* Shared status and severity badge appearance */
+
+.dashboard-page .incident-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.dashboard-page .status-submitted,
+.dashboard-page .severity-unassessed {
+  color: #cbd5e1;
+  background: rgba(148, 163, 184, 0.14);
+  border-color: rgba(148, 163, 184, 0.3);
+}
+
+.dashboard-page .status-review {
+  color: #fbbf24;
+  background: rgba(245, 158, 11, 0.13);
+  border-color: rgba(245, 158, 11, 0.3);
+}
+
+.dashboard-page .status-assigned {
+  color: #93c5fd;
+  background: rgba(59, 130, 246, 0.14);
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+.dashboard-page .status-investigating {
+  color: #c4b5fd;
+  background: rgba(139, 92, 246, 0.14);
+  border-color: rgba(139, 92, 246, 0.3);
+}
+
+.dashboard-page .status-resolved,
+.dashboard-page .severity-low {
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.13);
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+.dashboard-page .status-closed {
+  color: #67e8f9;
+  background: rgba(6, 182, 212, 0.13);
+  border-color: rgba(6, 182, 212, 0.3);
+}
+
+.dashboard-page .severity-critical {
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.14);
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+.dashboard-page .severity-high {
+  color: #fdba74;
+  background: rgba(249, 115, 22, 0.14);
+  border-color: rgba(249, 115, 22, 0.3);
+}
+
+.dashboard-page .severity-medium {
+  color: #fde68a;
+  background: rgba(234, 179, 8, 0.12);
+  border-color: rgba(234, 179, 8, 0.3);
+}
+
+/* SLA status indicators */
+
+.dashboard-page .incident-sla-indicator {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.dashboard-page .sla-danger {
+  color: #f87171;
+}
+
+.dashboard-page .sla-warning {
+  color: #fbbf24;
+}
+
+.dashboard-page .sla-success {
+  color: #34d399;
+}
+
+.dashboard-page .sla-neutral {
+  color: var(--color-text-muted);
+}
+
+/* Light theme badge readability */
+
+[data-theme="light"] .dashboard-page .incident-badge {
+  filter: brightness(0.8);
+}
+
+[data-theme="light"] .dashboard-page .sla-danger {
+  color: #b91c1c;
+}
+
+[data-theme="light"] .dashboard-page .sla-warning {
+  color: #92400e;
+}
+
+[data-theme="light"] .dashboard-page .sla-success {
+  color: #047857;
+}
+
+.dashboard-page .analytics-grid .category-chart-panel {
+  min-height: 0;
+  height: auto;
+}
+
+.dashboard-page .category-chart-panel .category-chart {
+  padding: 10px 0 4px;
+  align-content: start;
+}
+
+.dashboard-page .category-chart-panel .chart-row {
+  padding: 4px 0;
+}
+.dashboard-page .incident-badge {
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: capitalize;
+}
+
+/* CaseVigil SLA Performance Chart */
+
+.dashboard-page .sla-performance-chart {
+  margin: 24px 0;
+  padding: 24px;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: rgba(100, 135, 180, 0.045);
+}
+
+.dashboard-page .sla-chart-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.dashboard-page .sla-chart-row {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr) 35px;
+  gap: 14px;
+  align-items: center;
+}
+
+.dashboard-page .sla-chart-label {
+  color: var(--color-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.dashboard-page .sla-chart-track {
+  height: 16px;
+  overflow: hidden;
+  background: rgba(100, 135, 180, 0.16);
+  border-radius: 999px;
+}
+
+.dashboard-page .sla-chart-fill {
+  height: 100%;
+  border-radius: inherit;
+  transition: width 350ms ease;
+}
+
+.dashboard-page .sla-chart-value {
+  text-align: right;
+  color: var(--color-text);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.dashboard-page .sla-chart-compliance {
+  margin: 22px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+@media (max-width: 600px) {
+  .dashboard-page .sla-performance-chart {
+    padding: 16px;
+  }
+
+  .dashboard-page .sla-chart-row {
+    grid-template-columns: 95px minmax(0, 1fr) 25px;
+    gap: 8px;
+  }
+
+  .dashboard-page .sla-chart-label {
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-page .sla-chart-fill {
+    transition: none;
+  }
+}
+/* SLA Performance - Final Layout */
+
+.dashboard-page .sla-performance-panel {
+  padding: 26px;
+}
+
+.dashboard-page .sla-performance-chart {
+  margin: 20px 0 16px;
+}
+
+.dashboard-page .sla-chart-bars {
+  gap: 20px;
+}
+
+.dashboard-page .sla-chart-row {
+  padding: 4px 0;
+}
+.dashboard-page .incident-trend-panel {
+  margin-bottom: 24px;
+  padding: 22px;
+}
+
+.dashboard-page .incident-trend-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.dashboard-page .incident-trend-header h2 {
+  margin-bottom: 8px;
+}
+
+.dashboard-page .incident-trend-period {
+  flex-shrink: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.dashboard-page .incident-trend-chart {
+  margin-top: 16px;
+  min-width: 0;
+}
+
+.dashboard-page .incident-trend-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.dashboard-page .incident-trend-grid {
+  stroke: #475569;
+  stroke-opacity: 0.28;
+  stroke-width: 1;
+}
+
+.dashboard-page .incident-trend-axis {
+  fill: #94a3b8;
+  font-size: 11px;
+}
+
+.dashboard-page .incident-trend-summary {
+  margin: 12px 0 0;
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .dashboard-page .incident-trend-panel {
+    padding: 18px;
+  }
+
+  .dashboard-page .incident-trend-header {
+    flex-direction: column;
+  }
+}
+
+.dashboard-page .incident-trend-point {
+  cursor: crosshair;
+  outline: none;
+}
+
+.dashboard-page .incident-trend-point:hover,
+.dashboard-page .incident-trend-point:focus-visible {
+  fill: rgba(56, 189, 248, 0.18);
+  stroke: #38bdf8;
+  stroke-width: 1.5;
+}
+
+.dashboard-page .incident-trend-marker {
+  fill: #38bdf8;
+  stroke: var(--color-surface);
+  stroke-width: 1.5;
+}

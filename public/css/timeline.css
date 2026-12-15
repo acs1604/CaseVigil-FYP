@@ -1,0 +1,113 @@
+/* =====================================================
+   CaseVigil - FR16 Incident Activity Timeline
+   ===================================================== */
+
+.incident-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin-top: 20px;
+  padding: 4px 0 4px 12px;
+}
+
+.incident-timeline-item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 0 0 28px;
+}
+
+/* Vertical line connecting timeline events */
+.incident-timeline-item::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 18px;
+  bottom: 0;
+  width: 2px;
+  background: #384760;
+}
+
+/* Remove the line after the final event */
+.incident-timeline-item:last-child::before {
+  display: none;
+}
+
+.incident-timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+/* Circular event marker */
+.incident-timeline-marker {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border: 3px solid #60a5fa;
+  border-radius: 50%;
+  background: #172033;
+  box-sizing: border-box;
+}
+
+/* Event information */
+.incident-timeline-content {
+  flex: 1;
+  min-width: 0;
+  padding: 0 0 2px;
+}
+
+.incident-timeline-title {
+  margin: 0 0 6px;
+  color: #f1f5f9;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.incident-timeline-meta {
+  margin: 0;
+  color: #a8b5ca;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* Light theme support */
+[data-theme="light"] .incident-timeline-title {
+  color: #1e293b;
+}
+
+[data-theme="light"] .incident-timeline-meta {
+  color: #475569;
+}
+
+[data-theme="light"] .incident-timeline-marker {
+  background: #ffffff;
+  border-color: #2563eb;
+}
+
+[data-theme="light"] .incident-timeline-item::before {
+  background: #cbd5e1;
+}
+
+/* Responsive layout */
+@media (max-width: 600px) {
+  .incident-timeline {
+    padding-left: 4px;
+  }
+
+  .incident-timeline-item {
+    gap: 12px;
+    padding-bottom: 22px;
+  }
+
+  .incident-timeline-title {
+    font-size: 14px;
+  }
+
+  .incident-timeline-meta {
+    font-size: 12px;
+  }
+}

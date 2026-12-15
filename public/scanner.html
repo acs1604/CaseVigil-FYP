@@ -1,0 +1,339 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CaseVigil | Security Scanner</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <script src="/js/theme.js" defer></script>
+    <script src="/js/session.js" defer></script>
+    <script src="/js/scanner.js" defer></script>
+    <link
+      rel="icon"
+      type="image/png"
+      href="/images/cybersecurity-threats.png"
+    />
+  </head>
+  <body>
+    <div class="app-layout">
+      <aside class="sidebar">
+        <div class="brand">
+          <img
+            src="/images/cybersecurity-threats.png"
+            alt="CaseVigil Shield"
+            class="brand-logo"
+          />
+          <div class="brand-text">
+            <h2>CaseVigil</h2>
+            <p>Incident Response System</p>
+          </div>
+        </div>
+        <nav class="navigation" aria-label="Main navigation">
+          <a href="/index.html" class="nav-link">Dashboard</a>
+          <a href="/tickets.html" class="nav-link">My Tickets</a>
+          <a href="/report.html" class="nav-link">Report Incident</a>
+          <a href="/scanner.html" class="nav-link active" aria-current="page"
+            >Security Scanner</a
+          >
+          <a href="/investigations.html" class="nav-link">Investigations</a>
+          <a href="/risk.html" class="nav-link">Risk Assessments</a>
+        </nav>
+        <div class="sidebar-footer">
+          <p>CaseVigil</p>
+          <small>Cybersecurity Incident Response System</small>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div>CaseVigil / <strong>Security Scanner</strong></div>
+        </header>
+
+        <div class="page-content">
+          <div class="page-heading">
+            <p class="eyebrow">THREAT INTELLIGENCE</p>
+            <h1>Security Scanner</h1>
+            <p>
+              Check file, IP address, URL, and SHA-256 reputation using
+              VirusTotal.
+            </p>
+          </div>
+
+          <section
+            class="panel scanner-panel"
+            aria-labelledby="scanner-panel-title"
+          >
+            <div class="scanner-section-heading">
+              <div>
+                <h2 id="scanner-panel-title">Choose a scan type</h2>
+                <p class="scanner-help">
+                  Lookups use existing reports. Unknown files can be submitted
+                  only with your permission.
+                </p>
+              </div>
+              <span class="scanner-privacy-tag">No CaseVigil scan history</span>
+            </div>
+
+            <div class="scanner-tabs" role="tablist" aria-label="Scanner type">
+              <button
+                type="button"
+                id="scanner-tab-file"
+                class="scanner-tab active"
+                role="tab"
+                aria-selected="true"
+                aria-controls="scanner-pane-file"
+                data-mode="file"
+              >
+                File
+              </button>
+              <button
+                type="button"
+                id="scanner-tab-ip"
+                class="scanner-tab"
+                role="tab"
+                aria-selected="false"
+                aria-controls="scanner-pane-ip"
+                data-mode="ip"
+                tabindex="-1"
+              >
+                IP Address
+              </button>
+              <button
+                type="button"
+                id="scanner-tab-url"
+                class="scanner-tab"
+                role="tab"
+                aria-selected="false"
+                aria-controls="scanner-pane-url"
+                data-mode="url"
+                tabindex="-1"
+              >
+                URL
+              </button>
+              <button
+                type="button"
+                id="scanner-tab-hash"
+                class="scanner-tab"
+                role="tab"
+                aria-selected="false"
+                aria-controls="scanner-pane-hash"
+                data-mode="hash"
+                tabindex="-1"
+              >
+                SHA-256 Hash
+              </button>
+            </div>
+
+            <form id="scanner-form" class="scanner-form" novalidate>
+              <div
+                id="scanner-pane-file"
+                class="scanner-pane"
+                role="tabpanel"
+                aria-labelledby="scanner-tab-file"
+              >
+                <label for="scanner-file">Select file (maximum 5 MB)</label>
+                <input type="file" id="scanner-file" />
+                <p id="scanner-file-info" class="scanner-help">
+                  Only select files you own or are authorized to analyze. Never
+                  submit confidential files.
+                </p>
+                <label class="scanner-consent-label" for="scanner-consent">
+                  <input type="checkbox" id="scanner-consent" />
+                  <span
+                    >I consent to submitting this file to VirusTotal
+                    <strong>if no existing report is found</strong>. Submitted
+                    files may be retained and shared by VirusTotal.</span
+                  >
+                </label>
+                <p class="scanner-help">
+                  Without consent, CaseVigil checks the file hash only. The
+                  selected file is sent to your local CaseVigil backend for
+                  hashing, but is not uploaded to VirusTotal.
+                </p>
+              </div>
+
+              <div
+                id="scanner-pane-ip"
+                class="scanner-pane"
+                role="tabpanel"
+                aria-labelledby="scanner-tab-ip"
+                hidden
+              >
+                <label for="scanner-ip">IPv4 or IPv6 address</label>
+                <input
+                  type="text"
+                  id="scanner-ip"
+                  placeholder="e.g. 8.8.8.8"
+                  spellcheck="false"
+                  autocomplete="off"
+                />
+                <p class="scanner-help">
+                  Look up an existing public IP reputation report.
+                </p>
+              </div>
+
+              <div
+                id="scanner-pane-url"
+                class="scanner-pane"
+                role="tabpanel"
+                aria-labelledby="scanner-tab-url"
+                hidden
+              >
+                <label for="scanner-url">Website URL</label>
+                <input
+                  type="url"
+                  id="scanner-url"
+                  placeholder="https://example.com/"
+                  spellcheck="false"
+                  autocomplete="off"
+                />
+                <p class="scanner-help">
+                  Checks an existing report; does not submit a URL for a fresh
+                  analysis. Do not enter private links or URLs containing access
+                  tokens.
+                </p>
+              </div>
+
+              <div
+                id="scanner-pane-hash"
+                class="scanner-pane"
+                role="tabpanel"
+                aria-labelledby="scanner-tab-hash"
+                hidden
+              >
+                <label for="scanner-hash">SHA-256 file hash</label>
+                <input
+                  type="text"
+                  id="scanner-hash"
+                  placeholder="Enter a 64-character SHA-256 hash"
+                  maxlength="64"
+                  spellcheck="false"
+                  autocomplete="off"
+                />
+                <p class="scanner-help">
+                  Looks up an existing report. No file upload is involved.
+                </p>
+              </div>
+
+              <div class="scanner-actions">
+                <button
+                  type="submit"
+                  id="scanner-button"
+                  class="primary-button"
+                >
+                  Check File Reputation
+                </button>
+                <button
+                  type="button"
+                  id="scanner-reset"
+                  class="scanner-secondary-button"
+                >
+                  Clear
+                </button>
+              </div>
+            </form>
+            <p
+              id="scanner-message"
+              class="scanner-message"
+              role="status"
+              aria-live="polite"
+            ></p>
+          </section>
+
+          <section
+            id="scanner-results"
+            class="panel scanner-results"
+            aria-label="Security scan results"
+            hidden
+          >
+            <div class="scanner-section-heading">
+              <h2>Analysis Results</h2>
+              <span id="scanner-result-kind" class="scanner-privacy-tag"></span>
+            </div>
+            <div id="scanner-status" class="scanner-status"></div>
+            <div id="scanner-stats" class="scanner-stats">
+              <div class="scanner-stat">
+                <span>Malicious</span><strong id="scanner-malicious">0</strong>
+              </div>
+              <div class="scanner-stat">
+                <span>Suspicious</span
+                ><strong id="scanner-suspicious">0</strong>
+              </div>
+              <div class="scanner-stat">
+                <span>Harmless</span><strong id="scanner-harmless">0</strong>
+              </div>
+              <div class="scanner-stat">
+                <span>Undetected</span
+                ><strong id="scanner-undetected">0</strong>
+              </div>
+            </div>
+            <div id="scanner-details" class="scanner-details">
+              <p data-detail="hash">
+                <strong>SHA-256:</strong> <span id="scanner-result-hash"></span>
+              </p>
+              <p data-detail="fileName">
+                <strong>File Name:</strong> <span id="scanner-file-name"></span>
+              </p>
+              <p data-detail="fileType">
+                <strong>File Type:</strong> <span id="scanner-file-type"></span>
+              </p>
+              <p data-detail="ip">
+                <strong>IP Address:</strong>
+                <span id="scanner-result-ip"></span>
+              </p>
+              <p data-detail="country">
+                <strong>Country:</strong> <span id="scanner-country"></span>
+              </p>
+              <p data-detail="owner">
+                <strong>Network Owner:</strong> <span id="scanner-owner"></span>
+              </p>
+              <p data-detail="url">
+                <strong>URL:</strong> <span id="scanner-result-url"></span>
+              </p>
+              <p data-detail="title">
+                <strong>Page Title:</strong>
+                <span id="scanner-result-title"></span>
+              </p>
+              <p data-detail="reputation">
+                <strong>Reputation:</strong>
+                <span id="scanner-reputation"></span>
+              </p>
+              <p data-detail="analysisDate">
+                <strong>Last Analysis:</strong>
+                <span id="scanner-analysis-date"></span>
+              </p>
+            </div>
+            <p id="scanner-result-message" class="scanner-help"></p>
+            <button
+              type="button"
+              id="scanner-check-again"
+              class="scanner-secondary-button"
+              hidden
+            >
+              Check Analysis Status
+            </button>
+          </section>
+
+          <section class="panel scanner-advisory">
+            <h2>Important Security Information</h2>
+            <p>
+              VirusTotal findings are indicators, not proof that a file, IP
+              address, or URL is safe or malicious. A result with zero
+              detections does not guarantee safety.
+            </p>
+            <p>
+              CaseVigil does not intentionally retain standalone scans in D1 or
+              R2. VirusTotal can retain submitted files, and network/service
+              logs may still exist.
+            </p>
+            <p>
+              Security scanning is intended for authorised testing and analysis.
+              Use only files and indicators you have permission to examine.
+              Avoid submitting confidential or sensitive files to VirusTotal.
+            </p>
+          </section>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

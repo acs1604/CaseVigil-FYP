@@ -1,0 +1,341 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CaseVigil | Investigations</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/investigations-redesign.css" />
+    <script src="/js/theme.js" defer></script>
+    <link
+      rel="icon"
+      type="image/png"
+      href="/images/cybersecurity-threats.png"
+    />
+  </head>
+
+  <body class="investigations-page">
+    <div class="app-layout">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="brand">
+          <img
+            src="/images/cybersecurity-threats.png"
+            alt="CaseVigil Shield"
+            class="brand-logo"
+          />
+          <div class="brand-text">
+            <h2>CaseVigil</h2>
+            <p>Incident Response System</p>
+          </div>
+        </div>
+
+        <nav class="navigation" aria-label="Main navigation">
+          <a href="/index.html" class="nav-link">Dashboard</a>
+          <a href="/tickets.html" class="nav-link">My Tickets</a>
+          <a href="/report.html" class="nav-link">Report Incident</a>
+          <a href="/investigations.html" class="nav-link active"
+            >Investigations</a
+          >
+          <a href="/risk.html" class="nav-link">Risk Assessments</a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <p>CaseVigil</p>
+          <small>Cybersecurity Incident Response System</small>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <header class="topbar">
+          <div>CaseVigil / <strong>Investigations</strong></div>
+        </header>
+
+        <div class="page-content">
+          <!-- Heading -->
+          <div class="page-heading">
+            <p class="eyebrow">INCIDENT RESPONSE</p>
+            <h1>Investigations</h1>
+            <p>
+              Investigate assigned cybersecurity incidents, document findings,
+              and manage response actions.
+            </p>
+          </div>
+
+          <!-- Assigned Investigations -->
+          <section class="panel">
+            <h2>Assigned Incidents</h2>
+            <p>
+              Incidents assigned to the signed-in Responder will appear here.
+            </p>
+
+            <div class="ticket-toolbar">
+              <input
+                type="search"
+                id="investigation-search"
+                placeholder="Search assigned incidents"
+                aria-label="Search assigned incidents"
+                disabled
+              />
+
+              <button
+                class="secondary-button"
+                type="button"
+                id="refresh-investigations"
+                disabled
+              >
+                Refresh
+              </button>
+            </div>
+
+            <div class="table-scroll">
+              <table class="incident-table">
+                <thead>
+                  <tr>
+                    <th>Ticket Number</th>
+                    <th>Incident Title</th>
+                    <th>Severity</th>
+                    <th>Status</th>
+                    <th>Last Updated</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+
+                <tbody id="investigations-body">
+                  <tr>
+                    <td colspan="6" class="empty-state">
+                      No assigned investigations loaded. Backend integration is
+                      pending.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Investigation Workspace -->
+          <section class="panel investigation-panel">
+            <h2>Investigation Workspace</h2>
+
+            <p>
+              Select an assigned incident to document investigation findings and
+              response actions.
+            </p>
+
+            <div class="ticket-toolbar">
+              <button
+                type="button"
+                class="primary-button"
+                id="start-investigation"
+                disabled
+              >
+                Start Investigation
+              </button>
+
+              <p class="form-note" id="investigation-start-message">
+                Select an assigned incident to begin.
+              </p>
+            </div>
+
+            <form id="investigation-form" class="incident-form">
+              <label class="full-width">
+                Assigned Incident
+                <select name="incident_id" id="investigation-incident" disabled>
+                  <option value="">No incident selected</option>
+                </select>
+              </label>
+
+              <label>
+                Investigation Status
+                <select name="status" disabled>
+                  <option value="ASSIGNED">Assigned</option>
+                  <option value="UNDER_INVESTIGATION">
+                    Under Investigation
+                  </option>
+                  <option value="RESOLVED">Resolved</option>
+                </select>
+              </label>
+
+              <label>
+                Root Cause Category
+                <select name="root_cause" disabled>
+                  <option value="">Select root cause</option>
+                  <option value="PHISHING">Phishing</option>
+                  <option value="MALWARE">Malware</option>
+                  <option value="CREDENTIAL_COMPROMISE">
+                    Credential Compromise
+                  </option>
+                  <option value="MISCONFIGURATION">Misconfiguration</option>
+                  <option value="HUMAN_ERROR">Human Error</option>
+                  <option value="OTHER">Other</option>
+                </select>
+              </label>
+
+              <label class="full-width">
+                Investigation Findings
+                <textarea
+                  name="findings"
+                  rows="5"
+                  maxlength="5000"
+                  placeholder="Document what was discovered during the investigation..."
+                  disabled
+                ></textarea>
+              </label>
+
+              <label class="full-width">
+                Containment Actions
+                <textarea
+                  name="containment_actions"
+                  rows="4"
+                  maxlength="3000"
+                  placeholder="Describe actions taken to contain the incident..."
+                  disabled
+                ></textarea>
+              </label>
+
+              <label class="full-width">
+                Recovery Actions
+                <textarea
+                  name="recovery_actions"
+                  rows="4"
+                  maxlength="3000"
+                  placeholder="Describe the recovery or remediation process..."
+                  disabled
+                ></textarea>
+              </label>
+
+              <label class="full-width">
+                Resolution Notes
+                <textarea
+                  name="resolution_notes"
+                  rows="4"
+                  maxlength="3000"
+                  placeholder="Summarise the investigation outcome..."
+                  disabled
+                ></textarea>
+              </label>
+
+              <label class="full-width">
+                Resolution Summary for Reporter
+                <textarea
+                  name="public_resolution_summary"
+                  rows="4"
+                  maxlength="2000"
+                  placeholder="Explain the incident resolution in simple language for the Reporter..."
+                  disabled
+                ></textarea>
+                <small class="form-note">
+                  This summary is intended for the Reporter. It will only become
+                  visible after Analyst approval and once the incident is
+                  resolved or closed. Maximum 2,000 characters.
+                </small>
+              </label>
+
+              <div class="full-width">
+                <button
+                  type="submit"
+                  class="primary-button"
+                  id="save-investigation"
+                  disabled
+                >
+                  Save Investigation
+                </button>
+
+                <button
+                  type="button"
+                  class="secondary-button"
+                  id="resolve-investigation"
+                  disabled
+                >
+                  Resolve Incident
+                </button>
+
+                <p class="form-note">
+                  Save your investigation findings and response actions.
+                </p>
+
+                <p class="form-note" id="resolve-message">
+                  Save investigation findings and resolution notes before
+                  resolving.
+                </p>
+              </div>
+            </form>
+          </section>
+
+          <!-- Evidence Management -->
+          <section class="panel investigation-panel">
+            <h2>Evidence Management</h2>
+
+            <p>
+              Upload supporting evidence for the selected incident. SHA-256
+              hashes will be generated automatically.
+            </p>
+
+            <div class="incident-form">
+              <label class="full-width">
+                Evidence File
+                <input
+                  type="file"
+                  id="evidence-file"
+                  accept=".pdf,.png,.jpg,.jpeg,.txt"
+                  disabled
+                />
+              </label>
+
+              <div class="full-width">
+                <p class="form-note">
+                  Supported formats: PDF, PNG, JPG, TXT. Maximum file size: 5
+                  MB.
+                </p>
+
+                <button
+                  type="button"
+                  class="primary-button"
+                  id="upload-evidence"
+                  disabled
+                >
+                  Upload Evidence
+                </button>
+
+                <p
+                  class="form-note"
+                  id="evidence-message"
+                  role="status"
+                  aria-live="polite"
+                >
+                  Select an incident and start its investigation before
+                  uploading evidence.
+                </p>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <h3>Uploaded Evidence</h3>
+
+              <p id="evidence-list-message" class="form-note">
+                Select an incident to view its evidence.
+              </p>
+
+              <table class="incident-table">
+                <thead>
+                  <tr>
+                    <th>Filename</th>
+                    <th>File Type</th>
+                    <th>Size</th>
+                    <th>Uploaded At</th>
+                    <th>SHA-256</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+
+                <tbody id="evidence-list-body"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+    <script src="/js/session.js" defer></script>
+    <script src="/js/investigations.js" defer></script>
+  </body>
+</html>

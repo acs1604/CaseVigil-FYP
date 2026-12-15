@@ -1,0 +1,589 @@
+.theme-toggle {
+  padding: 9px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  margin: 0 12px;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.theme-toggle:hover {
+  background: var(--color-navigation-hover);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .theme-toggle {
+    padding: 8px;
+    margin: 0 6px;
+    font-size: 11px;
+  }
+}
+
+/* ========================================
+   CASEVIGIL LIGHT MODE
+   Forms, tables and ticket details
+======================================== */
+
+:root[data-theme="light"] {
+  --color-input-background: #ffffff;
+  --color-input-text: #172033;
+  --color-input-border: #cbd5e1;
+  --color-table-border: #e2e8f0;
+  --color-surface-secondary: #f8fafc;
+}
+
+/* Form labels */
+
+[data-theme="light"] .incident-form label,
+[data-theme="light"] .auth-form label {
+  color: #334155;
+}
+
+/* Form fields */
+
+[data-theme="light"] .incident-form input,
+[data-theme="light"] .incident-form select,
+[data-theme="light"] .incident-form textarea,
+[data-theme="light"] .auth-form input,
+[data-theme="light"] .ticket-toolbar input {
+  background: var(--color-input-background);
+  color: var(--color-input-text);
+  border-color: var(--color-input-border);
+}
+
+/* Placeholder text */
+
+[data-theme="light"] .incident-form input::placeholder,
+[data-theme="light"] .incident-form textarea::placeholder,
+[data-theme="light"] .auth-form input::placeholder,
+[data-theme="light"] .ticket-toolbar input::placeholder {
+  color: #64748b;
+  opacity: 1;
+}
+
+/* Focus state */
+
+[data-theme="light"] .incident-form input:focus,
+[data-theme="light"] .incident-form select:focus,
+[data-theme="light"] .incident-form textarea:focus,
+[data-theme="light"] .ticket-toolbar input:focus {
+  border-color: #2563eb;
+  outline-color: #2563eb;
+}
+
+/* My Tickets table */
+
+[data-theme="light"] .incident-table th,
+[data-theme="light"] .incident-table td {
+  border-bottom-color: var(--color-table-border);
+}
+
+[data-theme="light"] .incident-table th {
+  color: #475569;
+}
+
+[data-theme="light"] .incident-table td {
+  color: #172033;
+}
+
+[data-theme="light"] .incident-table tbody tr:hover {
+  background: #f1f5f9;
+}
+
+/* Empty table messages */
+
+[data-theme="light"] .empty-state {
+  color: #64748b !important;
+}
+
+/* Ticket details */
+
+[data-theme="light"] .ticket-details {
+  background: var(--color-surface-secondary);
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+
+/* Secondary buttons */
+
+[data-theme="light"] .secondary-button {
+  background: #e8f0fc;
+  border-color: #bfdbfe;
+  color: #1d4ed8;
+}
+
+[data-theme="light"] .secondary-button:hover {
+  background: #dbeafe;
+}
+
+/* Helper text */
+
+[data-theme="light"] .form-note {
+  color: #64748b;
+}
+
+/* Reporter SLA details and countdown */
+
+[data-theme="light"] .reporter-sla-panel {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+}
+
+[data-theme="light"] .reporter-sla-panel h3,
+[data-theme="light"] .reporter-sla-timer {
+  color: #0f172a;
+}
+
+[data-theme="light"] .reporter-sla-details {
+  color: #475569;
+}
+
+[data-theme="light"] .reporter-sla-status {
+  color: #334155;
+}
+
+/* Preserve meaningful SLA status colors */
+
+[data-theme="light"] .reporter-sla-status.sla-met,
+[data-theme="light"] .sla-monitor-within {
+  color: #047857;
+}
+
+[data-theme="light"] .reporter-sla-status.sla-warning,
+[data-theme="light"] .sla-monitor-warning {
+  color: #a16207;
+}
+
+[data-theme="light"] .reporter-sla-status.sla-breached,
+[data-theme="light"] .sla-monitor-breached {
+  color: #b91c1c;
+}
+
+/* Active SLA Monitor table */
+
+[data-theme="light"] .active-sla-table th {
+  color: #475569;
+}
+
+[data-theme="light"] .active-sla-table td {
+  color: #172033;
+}
+
+[data-theme="light"] .active-sla-table th,
+[data-theme="light"] .active-sla-table td {
+  border-bottom-color: #e2e8f0;
+}
+
+/* ========================================
+   CASEVIGIL LIGHT MODE — EVIDENCE,
+   VIRUSTOTAL, PROGRESS AND CHARTS
+======================================== */
+
+/* Evidence cards */
+
+[data-theme="light"] .evidence-item {
+  background: #ffffff;
+  border-color: #dce3ed;
+}
+
+[data-theme="light"] .evidence-item:hover {
+  border-color: #93c5fd;
+}
+
+[data-theme="light"] .evidence-item p:first-child {
+  color: #0f172a;
+}
+
+[data-theme="light"] .evidence-item p:not(:first-child) {
+  color: #475569;
+}
+
+/* Add Supporting Evidence */
+
+[data-theme="light"] .evidence-upload-area {
+  background: #f8fafc;
+  border-color: #dce3ed;
+}
+
+[data-theme="light"] .evidence-upload-area h4 {
+  color: #0f172a;
+}
+
+[data-theme="light"] .evidence-upload-area p {
+  color: #64748b;
+}
+
+[data-theme="light"] .evidence-upload-area input[type="file"] {
+  color: #334155;
+}
+
+[data-theme="light"] .evidence-upload-area .form-note {
+  color: #64748b;
+}
+
+/* VirusTotal analysis result */
+
+[data-theme="light"] .virustotal-result {
+  background: #f8fafc;
+  border-color: #dce3ed;
+}
+
+[data-theme="light"] .virustotal-result strong {
+  color: #0f172a;
+}
+
+[data-theme="light"] .virustotal-result p {
+  color: #475569;
+}
+
+/* VirusTotal consent */
+
+[data-theme="light"] .virustotal-consent-item {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+}
+
+[data-theme="light"] .virustotal-consent-item label {
+  color: #334155;
+}
+
+/* Incident progress headings */
+
+[data-theme="light"] .incident-progress h3,
+[data-theme="light"] .incident-progress-horizontal h3 {
+  color: #0f172a;
+}
+
+/* Incident progress steps */
+
+[data-theme="light"] .incident-progress-step {
+  color: #64748b;
+}
+
+[data-theme="light"] .incident-progress-step.current {
+  color: #1d4ed8;
+}
+
+[data-theme="light"] .incident-progress-step.completed {
+  color: #047857;
+}
+
+[data-theme="light"] .progress-label {
+  color: #64748b;
+}
+
+[data-theme="light"] .progress-step.current .progress-label {
+  color: #1d4ed8;
+}
+
+[data-theme="light"] .progress-step.completed .progress-label {
+  color: #047857;
+}
+
+[data-theme="light"] .progress-circle {
+  background: #e2e8f0;
+  border-color: #94a3b8;
+  color: #334155;
+}
+
+/* Keep active and completed progress circles distinctive */
+
+[data-theme="light"] .progress-step.current .progress-circle {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+[data-theme="light"] .progress-step.completed .progress-circle {
+  background: #047857;
+  border-color: #047857;
+  color: #ffffff;
+}
+
+/* Progress descriptions */
+
+[data-theme="light"] .progress-description {
+  color: #475569;
+}
+
+/* Dashboard chart labels */
+
+[data-theme="light"] .chart-label {
+  color: #475569;
+}
+
+[data-theme="light"] .chart-value {
+  color: #334155;
+}
+
+[data-theme="light"] .chart-empty {
+  color: #64748b;
+}
+
+/* Chart tracks */
+
+[data-theme="light"] .chart-bar-track {
+  background: #e2e8f0;
+}
+
+/* Resolution summary */
+
+[data-theme="light"] .ticket-resolution-summary {
+  background: #f8fafc;
+  border-color: #dce3ed;
+}
+
+[data-theme="light"] .resolution-summary-header h3 {
+  color: #0f172a;
+}
+
+[data-theme="light"] .ticket-resolution-summary p {
+  color: #334155;
+}
+
+/* Keep approved badges visually distinct */
+
+[data-theme="light"] .resolution-summary-approved {
+  color: #047857;
+}
+
+/* ========================================
+   CASEVIGIL LIGHT MODE
+   Security Team and Administration
+======================================== */
+
+/* Risk assessment summary */
+
+[data-theme="light"] .risk-summary > div {
+  background: #f8fafc;
+  border-color: #dce3ed;
+}
+
+[data-theme="light"] .risk-summary p {
+  color: #64748b;
+}
+
+[data-theme="light"] .risk-summary strong {
+  color: #0f172a;
+}
+
+[data-theme="light"] #risk-factors {
+  color: #334155;
+}
+
+/* Risk assessment and investigation forms */
+
+[data-theme="light"] .risk-panel label,
+[data-theme="light"] .investigation-panel label {
+  color: #334155;
+}
+
+[data-theme="light"] .risk-panel input,
+[data-theme="light"] .risk-panel select,
+[data-theme="light"] .risk-panel textarea,
+[data-theme="light"] .investigation-panel input,
+[data-theme="light"] .investigation-panel select,
+[data-theme="light"] .investigation-panel textarea {
+  background: #ffffff;
+  color: #172033;
+  border-color: #cbd5e1;
+}
+
+/* Disabled form fields */
+
+[data-theme="light"] .investigation-panel input:disabled,
+[data-theme="light"] .investigation-panel select:disabled,
+[data-theme="light"] .investigation-panel textarea:disabled {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+/* Incident report review */
+
+[data-theme="light"] .report-review-card {
+  background: #f8fafc;
+  border-color: #dce3ed;
+}
+
+[data-theme="light"] .report-review-card h3 {
+  color: #0f172a;
+}
+
+[data-theme="light"] .report-review-detail span {
+  color: #475569;
+}
+
+[data-theme="light"] .report-review-detail p {
+  color: #172033;
+}
+
+/* Security team tables */
+
+[data-theme="light"] .data-table th,
+[data-theme="light"] .data-table td,
+[data-theme="light"] #analyst-evidence-review th,
+[data-theme="light"] #analyst-evidence-review td {
+  border-bottom-color: #e2e8f0;
+}
+
+[data-theme="light"] .data-table th,
+[data-theme="light"] #analyst-evidence-review th {
+  color: #475569;
+}
+
+[data-theme="light"] .data-table td,
+[data-theme="light"] #analyst-evidence-review td {
+  color: #172033;
+}
+
+/* Audit log records */
+
+[data-theme="light"] #audit-logs-panel .data-table th {
+  color: #475569;
+}
+
+[data-theme="light"] #audit-logs-panel .data-table td {
+  color: #172033;
+}
+
+[data-theme="light"] #audit-logs-panel .data-table tbody tr:hover {
+  background: #f1f5f9;
+}
+
+/* User management */
+
+[data-theme="light"] .admin-panel input,
+[data-theme="light"] .admin-panel select,
+[data-theme="light"] .admin-panel textarea {
+  background: #ffffff;
+  color: #172033;
+  border-color: #cbd5e1;
+}
+
+[data-theme="light"] .admin-panel label {
+  color: #334155;
+}
+
+/* Shared security-team section headings */
+
+[data-theme="light"] .panel h2,
+[data-theme="light"] .panel h3 {
+  color: #0f172a;
+}
+
+/* ========================================
+   CASEVIGIL LIGHT MODE
+   Analyst Review and Supporting Evidence
+======================================== */
+
+/* Original Incident Report container */
+
+[data-theme="light"] .incident-report-review {
+  background: #f8fafc;
+  border-color: #dce3ed;
+  color: #172033;
+}
+
+/* Original Incident Report heading */
+
+[data-theme="light"] .incident-report-review h3 {
+  color: #0f172a;
+}
+
+/* Reporter information labels */
+
+[data-theme="light"] .report-review-grid strong,
+[data-theme="light"] .report-review-detail strong {
+  color: #475569;
+}
+
+/* Reporter information values */
+
+[data-theme="light"] .report-review-grid p,
+[data-theme="light"] .report-review-detail p {
+  color: #172033;
+}
+
+/* Separators between incident details */
+
+[data-theme="light"] .report-review-detail {
+  border-top-color: #dce3ed;
+}
+
+/* Analyst Supporting Evidence container */
+
+[data-theme="light"] #analyst-evidence-review {
+  background: #f8fafc;
+  border-color: #dce3ed;
+  color: #172033;
+}
+
+/* Supporting Evidence heading */
+
+[data-theme="light"] #analyst-evidence-review h3 {
+  color: #0f172a;
+}
+
+/* Evidence table */
+
+[data-theme="light"] #analyst-evidence-review th,
+[data-theme="light"] #analyst-evidence-review td {
+  border-bottom-color: #e2e8f0;
+}
+
+[data-theme="light"] #analyst-evidence-review th {
+  color: #475569;
+}
+
+[data-theme="light"] #analyst-evidence-review td {
+  color: #172033;
+}
+
+/* Preserve VirusTotal detection status colors */
+
+[data-theme="light"] #analyst-evidence-review .vt-malicious {
+  color: #b91c1c;
+}
+
+[data-theme="light"] #analyst-evidence-review .vt-clean {
+  color: #047857;
+}
+
+[data-theme="light"] #analyst-evidence-review .vt-pending {
+  color: #a16207;
+}
+
+/* Supporting text */
+
+[data-theme="light"] #analyst-evidence-review .form-note,
+[data-theme="light"] .incident-report-review .form-note {
+  color: #64748b;
+}
+
+/* Reporter Status Update - Light Mode */
+
+[data-theme="light"] .reporter-status-update {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  border-left-color: #2563eb;
+}
+
+[data-theme="light"] .reporter-status-update h4 {
+  color: #0f172a;
+}
+
+[data-theme="light"] .reporter-status-update p {
+  color: #334155;
+}

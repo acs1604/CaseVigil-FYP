@@ -1,0 +1,247 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>CaseVigil | Dashboard</title>
+
+    <link rel="stylesheet" href="/css/style.css" />
+    <script src="/js/theme.js" defer></script>
+    <link
+      rel="icon"
+      type="image/png"
+      href="/images/cybersecurity-threats.png"
+    />
+  </head>
+
+  <body class="dashboard-page">
+    <div class="app-layout">
+      <!-- Sidebar Navigation -->
+      <aside class="sidebar">
+        <div class="brand">
+          <img
+            src="/images/cybersecurity-threats.png"
+            alt="CaseVigil Shield"
+            class="brand-logo"
+          />
+
+          <div class="brand-text">
+            <h2>CaseVigil</h2>
+            <p>Incident Response System</p>
+          </div>
+        </div>
+
+        <nav class="navigation">
+          <a href="/index.html" class="nav-link active"> Dashboard </a>
+          <a href="/tickets.html" class="nav-link"> My Tickets </a>
+          <a href="/report.html" class="nav-link"> Report Incident </a>
+          <a href="/scanner.html" class="nav-link"> Security Scanner </a>
+          <a href="/investigations.html" class="nav-link"> Investigations </a>
+          <a href="/risk.html" class="nav-link"> Risk Assessments </a>
+          <a href="/priority.html" class="nav-link"> Risk Prioritisation </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <p>CaseVigil</p>
+          <small>Cybersecurity Incident Response System</small>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Header -->
+        <header class="topbar">
+          <div>
+            <span>CaseVigil / </span>
+            <strong>Dashboard</strong>
+          </div>
+        </header>
+
+        <!-- Dashboard -->
+        <div class="page-content">
+          <div class="page-heading">
+            <p class="eyebrow">SECURITY OPERATIONS</p>
+            <h1>Dashboard</h1>
+            <p>
+              Monitor and manage cybersecurity incidents across your
+              organisation.
+            </p>
+          </div>
+
+          <!-- Dashboard Key Performance Indicators -->
+          <section class="stats-grid" aria-label="Incident statistics">
+            <div class="stat-card">
+              <h3>Total Incidents</h3>
+              <strong id="total-incidents">&mdash;</strong>
+              <p id="total-description">All your reported incidents</p>
+            </div>
+
+            <div class="stat-card">
+              <h3>Open Incidents</h3>
+              <strong id="open-incidents">&mdash;</strong>
+              <p id="open-description">Incidents awaiting resolution</p>
+            </div>
+
+            <div class="stat-card">
+              <h3>SLA Breached</h3>
+              <strong id="sla-breached">&mdash;</strong>
+              <p>Active incidents past their SLA deadline</p>
+            </div>
+          </section>
+          <!-- Incident Reporting Trend -->
+          <section class="panel incident-trend-panel">
+            <div class="incident-trend-header">
+              <div>
+                <h2>Incident Reporting Trend</h2>
+                <p class="form-note">Incidents reported in the last 30 days.</p>
+              </div>
+              <span class="incident-trend-period">Last 30 Days</span>
+            </div>
+
+            <div
+              id="incident-trend-chart"
+              class="incident-trend-chart"
+              aria-label="Daily incident reporting trend"
+            >
+              Loading incident reporting trend...
+            </div>
+          </section>
+          <!-- SLA Performance -->
+          <section class="panel sla-performance-panel">
+            <h2>SLA Performance</h2>
+
+            <p class="form-note">
+              Resolution deadline performance for incidents you can access.
+            </p>
+            <!-- SLA Performance Chart -->
+            <div
+              id="sla-performance-chart"
+              class="sla-performance-chart"
+              aria-label="SLA performance statistics"
+            >
+              Loading SLA performance chart...
+            </div>
+
+            <p class="form-note">
+              SLA monitoring starts when incident severity is confirmed.
+              Incidents without an SLA record are excluded.
+            </p>
+          </section>
+
+          <!-- Active SLA Monitor -->
+          <section id="active-sla-panel" class="panel active-sla-panel" hidden>
+            <h2>Active SLA Monitor</h2>
+
+            <p class="form-note">
+              Monitor unresolved incidents and their resolution deadlines. The
+              most urgent deadlines appear first.
+            </p>
+
+            <p id="active-sla-message" role="status">
+              Loading active SLA records...
+            </p>
+
+            <div class="table-scroll">
+              <table class="incident-table active-sla-table">
+                <thead>
+                  <tr>
+                    <th>Ticket</th>
+                    <th>Incident Title</th>
+                    <th>Severity</th>
+                    <th>Status</th>
+                    <th>Deadline</th>
+                    <th>SLA Countdown</th>
+                  </tr>
+                </thead>
+                <tbody id="active-sla-body"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Incident Analytics -->
+          <section class="analytics-grid">
+            <!-- Incident Status Distribution -->
+            <div class="panel">
+              <p class="form-note">Incidents by response status.</p>
+              <p class="form-note">
+                Distribution of incidents across the response lifecycle.
+              </p>
+
+              <div
+                id="status-chart"
+                class="analytics-chart"
+                aria-label="Incident status distribution"
+              >
+                Loading status chart...
+              </div>
+            </div>
+
+            <!-- Incident Severity Distribution -->
+            <div class="panel">
+              <p class="form-note">Incidents by confirmed severity.</p>
+              <p class="form-note">
+                Distribution based on confirmed incident severity.
+              </p>
+
+              <div
+                id="severity-chart"
+                class="analytics-chart severity-chart"
+                aria-label="Incident severity distribution"
+              >
+                Loading severity chart...
+              </div>
+            </div>
+
+            <!-- Incident Category Breakdown -->
+            <div class="panel category-chart-panel">
+              <p class="form-note">Incidents by category.</p>
+              <p class="form-note">
+                Types of cybersecurity incidents reported.
+              </p>
+
+              <div
+                id="category-chart"
+                class="analytics-chart category-chart"
+                aria-label="Incident category distribution"
+              >
+                Loading category chart...
+              </div>
+            </div>
+          </section>
+
+          <!-- Recent Incidents / Risk Prioritisation -->
+          <section class="panel" id="incident-priority-panel">
+            <h2 id="incident-list-heading">Recent Incidents</h2>
+
+            <!-- Only displayed for Security Analysts -->
+            <div id="priority-controls" hidden>
+              <div class="dashboard-priority-toolbar">
+                <label for="priority-sort">Sort by</label>
+
+                <select
+                  id="priority-sort"
+                  name="priority-sort"
+                  class="form-control"
+                  aria-label="Incident prioritisation sorting"
+                >
+                  <option value="risk" selected>Highest Risk First</option>
+                  <option value="sla">Nearest SLA Deadline</option>
+                  <option value="newest">Newest First</option>
+                </select>
+              </div>
+            </div>
+
+            <p id="dashboard-message" role="status">
+              Loading your incidents...
+            </p>
+
+            <div id="recent-incidents"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+    <script src="/js/session.js" defer></script>
+    <script src="/js/dashboard.js" defer></script>
+  </body>
+</html>

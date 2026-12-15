@@ -1,0 +1,142 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>CaseVigil | User Management</title>
+
+    <link rel="stylesheet" href="/css/style.css" />
+    <script src="/js/theme.js" defer></script>
+    <link
+      rel="icon"
+      type="image/png"
+      href="/images/cybersecurity-threats.png"
+    />
+  </head>
+
+  <body>
+    <div class="app-layout">
+      <!-- Sidebar Navigation -->
+      <aside class="sidebar">
+        <div class="brand">
+          <img
+            src="/images/cybersecurity-threats.png"
+            alt="CaseVigil Shield"
+            class="brand-logo"
+          />
+          <div class="brand-text">
+            <h2>CaseVigil</h2>
+            <p>Incident Response System</p>
+          </div>
+        </div>
+
+        <nav class="navigation">
+          <a href="/index.html" class="nav-link"> Dashboard </a>
+
+          <a href="/tickets.html" class="nav-link"> My Tickets </a>
+
+          <a href="/report.html" class="nav-link"> Report Incident </a>
+
+          <a href="/investigations.html" class="nav-link"> Investigations </a>
+
+          <a href="/risk.html" class="nav-link"> Risk Assessments </a>
+
+          <a href="/admin.html" class="nav-link active"> User Management </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <p>CaseVigil</p>
+          <small>Cybersecurity Incident Response System</small>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <span>CaseVigil / </span>
+            <strong>User Management</strong>
+          </div>
+        </header>
+
+        <div class="page-content">
+          <div class="page-heading">
+            <p class="eyebrow">ADMINISTRATION</p>
+            <h1>User Management</h1>
+            <p>View and manage registered CaseVigil accounts.</p>
+          </div>
+
+          <section class="panel">
+            <h2>Registered Users</h2>
+
+            <p id="admin-message">Loading registered users...</p>
+
+            <div style="overflow-x: auto">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Administrator</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+
+                <tbody id="admin-users-body"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Security Audit Logs -->
+          <section class="panel" id="audit-logs-panel">
+            <h2>Security Audit Logs</h2>
+
+            <p>
+              Review recorded incident-response activities for accountability
+              and security monitoring.
+            </p>
+
+            <div class="ticket-toolbar">
+              <input
+                type="search"
+                id="audit-search"
+                placeholder="Search by ticket number or action"
+                aria-label="Search audit logs"
+              />
+
+              <button type="button" class="secondary-button" id="refresh-audit">
+                Refresh
+              </button>
+            </div>
+
+            <p class="form-note" id="audit-message">
+              Loading security audit logs...
+            </p>
+
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Date & Time</th>
+                    <th>Ticket Number</th>
+                    <th>Action</th>
+                    <th>Performed By</th>
+                  </tr>
+                </thead>
+
+                <tbody id="audit-logs-body"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script src="/js/session.js" defer></script>
+    <script src="/js/admin.js" defer></script>
+    <script src="/js/audit-logs.js" defer></script>
+  </body>
+</html>

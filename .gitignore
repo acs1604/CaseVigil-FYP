@@ -1,0 +1,25 @@
+
+# Dependencies and build output
+node_modules/
+.wrangler/
+dist/
+
+# Environment variables and secrets
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+
+# Local databases
+*.sqlite
+*.sqlite3
+*.db
+*.db-wal
+*.db-shm
+
+# Temporary files
+*.log
+.DS_Store
+Thumbs.db
+# Production database backups
+casevigil-production-backup.sql

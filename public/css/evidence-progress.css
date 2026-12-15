@@ -1,0 +1,342 @@
+/* Reporter evidence cards */
+
+.ticket-evidence {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid #2d405d;
+}
+
+.evidence-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.evidence-item {
+  padding: 16px 18px;
+  background: #17253b;
+  border: 1px solid #304363;
+  border-radius: 12px;
+}
+
+.evidence-item p {
+  margin: 0 0 6px;
+}
+
+.evidence-item p:first-child {
+  color: #f1f5ff;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.evidence-item p:not(:first-child) {
+  color: #9fb3d1;
+  font-size: 13px;
+}
+
+.evidence-item p:last-child {
+  margin-bottom: 0;
+}
+
+.evidence-item:hover {
+  border-color: #5274a5;
+}
+
+.evidence-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.evidence-actions button {
+  padding: 8px 14px;
+  font-size: 13px;
+}
+
+/* Additional supporting evidence upload */
+
+.evidence-upload-area {
+  margin-top: 20px;
+  padding: 18px;
+  background: #142238;
+  border: 1px solid #304363;
+  border-radius: 12px;
+}
+
+.evidence-upload-area h4 {
+  margin: 0 0 8px;
+  color: #f1f5ff;
+}
+
+.evidence-upload-area p {
+  color: #9fb3d1;
+  font-size: 13px;
+}
+
+.evidence-upload-area input[type="file"] {
+  display: block;
+  width: 100%;
+  margin: 14px 0;
+  color: #f1f5ff;
+}
+
+.evidence-upload-area button {
+  margin-top: 4px;
+}
+
+/* Reporter incident severity */
+
+.ticket-severity {
+  margin: 10px 0;
+  font-weight: 600;
+  color: #dce8ff;
+}
+
+/* Reporter incident progress tracker */
+
+.incident-progress {
+  margin-top: 24px;
+  padding: 20px 0;
+  border-top: 1px solid #304363;
+}
+
+.incident-progress h3 {
+  margin: 0 0 20px;
+  color: #f1f5ff;
+  font-size: 18px;
+}
+
+.incident-progress-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.incident-progress-step {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 0 24px;
+  color: #8294af;
+}
+
+.incident-progress-step:last-child {
+  padding-bottom: 0;
+}
+
+.incident-progress-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 22px;
+  bottom: 3px;
+  width: 2px;
+  background: #304363;
+}
+
+.incident-progress-indicator {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #536781;
+  border-radius: 50%;
+  background: #142238;
+}
+
+.incident-progress-step.completed {
+  color: #9fd8b5;
+}
+
+.incident-progress-step.completed .incident-progress-indicator {
+  background: #3da877;
+  border-color: #3da877;
+}
+
+.incident-progress-step.current {
+  color: #f1f5ff;
+  font-weight: 600;
+}
+
+.incident-progress-step.current .incident-progress-indicator {
+  background: #5b9cff;
+  border-color: #5b9cff;
+  box-shadow: 0 0 0 4px rgba(91, 156, 255, 0.15);
+}
+
+/* Horizontal incident progress tracker */
+
+.incident-progress-horizontal {
+  margin-top: 28px;
+  padding: 24px 0;
+  border-top: 1px solid #304363;
+}
+
+.incident-progress-horizontal h3 {
+  margin: 0 0 24px;
+  color: #f1f5ff;
+  font-size: 18px;
+}
+
+.progress-track {
+  display: flex;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.progress-step {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  min-width: 0;
+}
+
+.progress-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 17px;
+  left: calc(50% + 18px);
+  right: calc(-50% + 18px);
+  height: 3px;
+  background: #304363;
+  z-index: 0;
+}
+
+.progress-circle {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid #536781;
+  background: #17253b;
+  color: #9fb3d1;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.progress-label {
+  color: #8fa4c3;
+  font-size: 12px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.progress-step.completed .progress-circle {
+  background: #25835f;
+  border-color: #25835f;
+  color: white;
+}
+
+.progress-step.completed .progress-label {
+  color: #9edbbd;
+}
+
+.progress-step.completed::after {
+  background: #25835f;
+}
+
+.progress-step.current .progress-circle {
+  background: #2563eb;
+  border-color: #60a5fa;
+  color: white;
+  box-shadow: 0 0 0 5px rgba(37, 99, 235, 0.15);
+}
+
+.progress-step.current .progress-label {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.progress-description {
+  color: #9fb3d1;
+  font-size: 13px;
+  margin: 0;
+}
+
+@media (max-width: 650px) {
+  .progress-track {
+    overflow-x: auto;
+    padding-bottom: 10px;
+  }
+
+  .progress-step {
+    flex: 0 0 95px;
+  }
+}
+
+/* Reporter approved resolution summary */
+
+.ticket-resolution-summary {
+  margin-top: 24px;
+  padding: 20px;
+  border: 1px solid #304363;
+  border-radius: 12px;
+  background: #17253b;
+}
+
+.resolution-summary-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.resolution-summary-header h3 {
+  margin: 0;
+  color: #f1f5ff;
+  font-size: 18px;
+}
+
+.resolution-approved {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(61, 168, 119, 0.15);
+  border: 1px solid #3da877;
+  color: #9fd8b5;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ticket-resolution-summary p {
+  margin: 0;
+  color: #c7d5e9;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+/* ========================================
+   REPORTER INCIDENT STATUS UPDATE
+======================================== */
+
+.reporter-status-update {
+  margin-top: 20px;
+  padding: 18px 20px;
+  background: #142238;
+  border: 1px solid #304363;
+  border-left: 4px solid #60a5fa;
+  border-radius: 10px;
+}
+
+.reporter-status-update h4 {
+  margin: 0 0 10px;
+  color: #f1f5ff;
+  font-size: 15px;
+}
+
+.reporter-status-update p {
+  margin: 0;
+  color: #b7c9e6;
+  font-size: 13px;
+  line-height: 1.7;
+}

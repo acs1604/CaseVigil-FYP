@@ -1,0 +1,358 @@
+/* Dashboard analytics */
+
+.analytics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.analytics-grid .panel {
+  min-width: 0;
+  margin: 0;
+}
+
+.analytics-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 12px;
+}
+
+.chart-row {
+  display: grid;
+  grid-template-columns: minmax(110px, 150px) minmax(0, 1fr) 40px;
+  gap: 12px;
+  align-items: center;
+}
+
+.chart-label {
+  font-size: 13px;
+  color: #c7d5e9;
+}
+
+.chart-bar-track {
+  height: 14px;
+  background: #263650;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.chart-bar-fill {
+  height: 100%;
+  width: 0;
+  background: #5b9cff;
+  border-radius: inherit;
+  transition: width 250ms ease;
+}
+
+.chart-value {
+  font-size: 13px;
+  color: #e6efff;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-empty {
+  color: #91a4c0;
+  font-size: 14px;
+}
+
+@media (max-width: 850px) {
+  .analytics-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .chart-row {
+    grid-template-columns: minmax(90px, 115px) minmax(0, 1fr) 32px;
+    gap: 8px;
+  }
+}
+
+/* Security Audit Logs table */
+
+#audit-logs-panel {
+  margin-top: 24px;
+}
+
+#audit-logs-panel .table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 20px;
+}
+
+#audit-logs-panel .data-table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+}
+
+#audit-logs-panel .data-table th,
+#audit-logs-panel .data-table td {
+  padding: 14px 18px;
+  text-align: left;
+  vertical-align: middle;
+  border-bottom: 1px solid #304363;
+}
+
+#audit-logs-panel .data-table th {
+  color: #9fb3d1;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+#audit-logs-panel .data-table td {
+  color: #d7e3f5;
+  font-size: 13px;
+}
+
+#audit-logs-panel .data-table tbody tr:hover {
+  background: rgba(91, 156, 255, 0.06);
+}
+
+#audit-logs-panel .data-table th:first-child {
+  min-width: 165px;
+}
+
+#audit-logs-panel .data-table th:nth-child(2) {
+  min-width: 190px;
+}
+
+#audit-logs-panel .data-table th:nth-child(3) {
+  min-width: 210px;
+}
+
+#audit-logs-panel .data-table th:nth-child(4) {
+  min-width: 160px;
+}
+
+/* VirusTotal evidence controls */
+
+#evidence-list-body td:last-child button {
+  margin-right: 8px;
+  margin-bottom: 8px;
+}
+
+#evidence-list-body td:last-child .form-note {
+  margin: 6px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+  max-width: 380px;
+  overflow-wrap: anywhere;
+}
+
+/* Analyst Original Incident Report */
+
+.incident-report-review {
+  margin: 24px 0;
+  padding: 24px;
+  background: #111d30;
+  border: 1px solid #304363;
+  border-radius: 12px;
+}
+
+.incident-report-review[hidden] {
+  display: none;
+}
+
+.incident-report-review h3 {
+  margin: 0 0 10px;
+  font-size: 20px;
+  color: #f1f5ff;
+}
+
+.report-review-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin: 24px 0;
+}
+
+.report-review-grid strong,
+.report-review-detail strong {
+  display: block;
+  font-size: 13px;
+  color: #a9c4e8;
+  margin-bottom: 8px;
+}
+
+.report-review-grid p,
+.report-review-detail p {
+  margin: 0;
+  color: #e3ebf8;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.report-review-detail {
+  padding: 16px 0;
+  border-top: 1px solid #304363;
+}
+
+@media (max-width: 650px) {
+  .report-review-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* VirusTotal per-file consent */
+
+.virustotal-consent-list {
+  margin-top: 18px;
+}
+
+.virustotal-consent-list h3 {
+  font-size: 16px;
+  margin-bottom: 14px;
+  color: #e6efff;
+}
+
+.virustotal-consent-item {
+  padding: 14px;
+  margin-bottom: 10px;
+  border: 1px solid #304363;
+  border-radius: 10px;
+  background: #17253b;
+}
+
+.virustotal-consent-item label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+  color: #d7e3f5;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.virustotal-consent-item input {
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+.virustotal-consent-item span {
+  overflow-wrap: anywhere;
+}
+.virustotal-consent-item input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  min-width: 16px;
+  max-width: 16px;
+  flex: 0 0 16px;
+  margin: 3px 0 0;
+  padding: 0;
+  accent-color: #4f8cff;
+}
+
+.virustotal-consent-item label {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+.virustotal-consent-item span {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Reporter VirusTotal analysis status */
+
+.virustotal-result {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid #304363;
+  border-radius: 8px;
+  background: #142137;
+}
+
+.virustotal-result strong {
+  display: block;
+  color: #dceaff;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.virustotal-result p {
+  margin: 0;
+  color: #a9c7f5;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* Analyst evidence and VirusTotal review */
+
+#analyst-evidence-review {
+  margin-top: 24px;
+  margin-bottom: 24px;
+}
+
+#analyst-evidence-review h3 {
+  margin-bottom: 8px;
+}
+
+#analyst-evidence-review .table-scroll {
+  margin-top: 16px;
+  overflow-x: auto;
+}
+
+#analyst-evidence-review table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+#analyst-evidence-review th,
+#analyst-evidence-review td {
+  padding: 12px;
+  text-align: left;
+  vertical-align: middle;
+  border-bottom: 1px solid #304363;
+}
+
+#analyst-evidence-review td {
+  overflow-wrap: anywhere;
+}
+
+#analyst-evidence-review .vt-malicious {
+  color: #ff7373;
+  font-weight: 600;
+}
+
+#analyst-evidence-review .vt-clean {
+  color: #55c9a4;
+  font-weight: 600;
+}
+
+#analyst-evidence-review .vt-pending {
+  color: #a9c7f5;
+}
+
+#analyst-evidence-review .evidence-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+/* Make the Analyst evidence section span both form columns */
+
+#analyst-evidence-review {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+}
+
+#analyst-evidence-review .table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+#analyst-evidence-review .evidence-actions button {
+  width: auto;
+  min-width: 100px;
+  white-space: nowrap;
+}
+

@@ -1,0 +1,235 @@
+/* Incident Report Form */
+
+.incident-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.incident-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #e5e7eb;
+  font-size: 14px;
+}
+
+.incident-form input,
+.incident-form select,
+.incident-form textarea {
+  width: 100%;
+  background: #0b1220;
+  color: #ffffff;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 12px;
+  font: inherit;
+}
+
+.incident-form input:focus,
+.incident-form select:focus,
+.incident-form textarea:focus {
+  outline: 2px solid #3b82f6;
+  outline-offset: 1px;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.primary-button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 20px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.primary-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.form-note {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+@media (max-width: 650px) {
+  .incident-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Ticket Listing */
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.ticket-toolbar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.ticket-toolbar input {
+  flex: 1;
+  min-width: 0;
+  background: #0b1220;
+  color: #ffffff;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 12px;
+  font: inherit;
+}
+
+.secondary-button {
+  background: #243b60;
+  color: #e5e7eb;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 12px 20px;
+  cursor: pointer;
+}
+
+.secondary-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.incident-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+}
+
+.incident-table th,
+.incident-table td {
+  padding: 16px;
+  border-bottom: 1px solid #283a55;
+}
+
+.incident-table th {
+  color: #94a3b8;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.incident-table td {
+  color: #e5e7eb;
+}
+
+.empty-state {
+  text-align: center;
+  color: #94a3b8 !important;
+  padding: 36px 16px !important;
+}
+
+.ticket-details {
+  margin-top: 24px;
+  background: #0b1220;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 24px;
+}
+
+.analyst-preview {
+  margin-top: 24px;
+}
+
+@media (max-width: 650px) {
+  .ticket-toolbar {
+    flex-direction: column;
+  }
+
+  .incident-table {
+    min-width: 700px;
+  }
+}
+
+.ticket-status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 9px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.ticket-status-badge.status-submitted {
+  color: #cbd5e1;
+  background: rgba(148, 163, 184, 0.14);
+  border-color: rgba(148, 163, 184, 0.3);
+}
+
+.ticket-status-badge.status-review {
+  color: #fbbf24;
+  background: rgba(245, 158, 11, 0.13);
+  border-color: rgba(245, 158, 11, 0.3);
+}
+
+.ticket-status-badge.status-assigned {
+  color: #93c5fd;
+  background: rgba(59, 130, 246, 0.14);
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+.ticket-status-badge.status-investigating {
+  color: #c4b5fd;
+  background: rgba(139, 92, 246, 0.14);
+  border-color: rgba(139, 92, 246, 0.3);
+}
+
+.ticket-status-badge.status-resolved {
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.13);
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+.ticket-status-badge.status-closed {
+  color: #67e8f9;
+  background: rgba(6, 182, 212, 0.13);
+  border-color: rgba(6, 182, 212, 0.3);
+}
+
+/* Light theme */
+
+[data-theme="light"] .ticket-status-badge.status-submitted {
+  color: #475569;
+}
+
+[data-theme="light"] .ticket-status-badge.status-review {
+  color: #92400e;
+}
+
+[data-theme="light"] .ticket-status-badge.status-assigned {
+  color: #1d4ed8;
+}
+
+[data-theme="light"] .ticket-status-badge.status-investigating {
+  color: #6d28d9;
+}
+
+[data-theme="light"] .ticket-status-badge.status-resolved {
+  color: #047857;
+}
+
+[data-theme="light"] .ticket-status-badge.status-closed {
+  color: #0e7490;
+}

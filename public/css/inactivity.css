@@ -1,0 +1,48 @@
+.inactivity-overlay[hidden] {
+  display: none;
+}
+
+.inactivity-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.inactivity-dialog {
+  width: min(100%, 430px);
+  padding: 30px;
+  border-radius: 16px;
+  background: #1b2436;
+  border: 1px solid #39465e;
+  color: #f8fafc;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+.inactivity-dialog h2 {
+  margin: 0 0 12px;
+  font-size: 23px;
+}
+
+.inactivity-dialog p {
+  line-height: 1.6;
+}
+
+#inactivity-countdown {
+  font-weight: 700;
+  color: #fbbf24;
+  margin: 18px 0;
+}
+
+#inactivity-error {
+  color: #fca5a5;
+}
+
+.inactivity-dialog button[hidden] {
+  display: none;
+}

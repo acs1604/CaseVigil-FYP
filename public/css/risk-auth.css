@@ -1,0 +1,534 @@
+/* Risk Assessment */
+
+.risk-panel {
+  margin-top: 24px;
+}
+
+.risk-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin: 24px 0;
+}
+
+.risk-summary > div {
+  background: #0b1220;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.risk-summary p {
+  color: #94a3b8;
+  font-size: 13px;
+  margin: 0 0 12px;
+}
+
+.risk-summary strong {
+  display: block;
+  font-size: 30px;
+  color: #ffffff;
+}
+
+#risk-factors {
+  color: #cbd5e1;
+  line-height: 1.8;
+}
+
+@media (max-width: 650px) {
+  .risk-summary {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Investigations */
+
+.investigation-panel {
+  margin-top: 24px;
+}
+
+.investigation-panel textarea {
+  resize: vertical;
+}
+
+.investigation-panel select:disabled,
+.investigation-panel textarea:disabled,
+.investigation-panel input:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.investigation-panel .primary-button {
+  margin-top: 8px;
+}
+
+/* Authentication Pages */
+
+.auth-body {
+  min-height: 100vh;
+  background: #0b1220;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.auth-container {
+  width: 100%;
+  max-width: 440px;
+}
+
+.auth-card {
+  background: #162238;
+  border: 1px solid #283a55;
+  border-radius: 14px;
+  padding: 36px;
+}
+
+.auth-brand {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.auth-brand h1 {
+  color: #ffffff;
+  font-size: 28px;
+  margin: 0 0 10px;
+}
+
+.auth-brand p {
+  color: #94a3b8;
+  font-size: 13px;
+  margin: 0;
+}
+
+.auth-heading {
+  margin-bottom: 24px;
+}
+
+.auth-heading h2 {
+  font-size: 22px;
+  margin: 0 0 10px;
+}
+
+.auth-heading p {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.auth-form label {
+  font-size: 13px;
+  color: #e5e7eb;
+  font-weight: 600;
+}
+
+.auth-form input {
+  width: 100%;
+  background: #0b1220;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 13px 14px;
+  color: #ffffff;
+  font: inherit;
+}
+
+.auth-form input:focus {
+  outline: 2px solid #3b82f6;
+  outline-offset: 1px;
+}
+
+.auth-form input::placeholder {
+  color: #64748b;
+}
+
+.auth-button {
+  margin-top: 12px;
+  width: 100%;
+  padding: 14px;
+}
+
+.auth-message {
+  font-size: 13px;
+  margin: 4px 0;
+}
+
+.auth-message:empty {
+  display: none;
+}
+
+.auth-footer {
+  border-top: 1px solid #334155;
+  margin-top: 26px;
+  padding-top: 20px;
+  text-align: center;
+}
+
+.auth-footer p {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.auth-footer a {
+  color: #60a5fa;
+  font-weight: 600;
+}
+
+.auth-footer a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 24px;
+  }
+}
+
+.account-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: #cbd5e1;
+  font-size: 13px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ========================================
+   ACCOUNT REGISTRATION NOTICE
+======================================== */
+
+.registration-notice {
+  padding: 16px 18px;
+  margin-top: 8px;
+  background: #142238;
+  border: 1px solid #304363;
+  border-left: 4px solid #60a5fa;
+  border-radius: 10px;
+}
+
+.registration-notice h3 {
+  margin: 0 0 10px;
+  color: #f1f5ff;
+  font-size: 14px;
+}
+
+.registration-notice p {
+  margin: 0 0 10px;
+  color: #b7c9e6;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.registration-notice p:last-child {
+  margin-bottom: 0;
+}
+
+.registration-notice strong {
+  color: #f1f5ff;
+}
+.risk-page .page-heading {
+  margin-bottom: 28px;
+}
+
+.risk-page .page-heading h1 {
+  font-size: clamp(28px, 3vw, 36px);
+  letter-spacing: -0.6px;
+}
+
+.risk-page .page-content > .panel {
+  padding: 26px;
+  border-radius: 14px;
+  margin-bottom: 22px;
+}
+
+.risk-page .page-content > .panel h2 {
+  margin: 0 0 10px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.risk-page .page-content > .panel > p {
+  margin: 0 0 18px;
+  line-height: 1.6;
+}
+
+/* Form layout */
+
+.risk-page .incident-form {
+  gap: 18px 20px;
+  margin-top: 20px;
+}
+
+.risk-page .incident-form label {
+  gap: 9px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.risk-page .incident-form select,
+.risk-page .incident-form input,
+.risk-page .incident-form textarea {
+  min-height: 42px;
+  border-radius: 9px;
+  padding: 11px 13px;
+  font-size: 13px;
+}
+
+.risk-page .incident-form select:focus-visible,
+.risk-page .incident-form input:focus-visible,
+.risk-page .incident-form textarea:focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 2px;
+}
+
+/* Buttons */
+
+.risk-page .incident-form button {
+  min-height: 40px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.risk-page .incident-form button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Supporting content */
+
+.risk-page .incident-report-review {
+  border-radius: 12px;
+}
+
+.risk-page .form-note {
+  line-height: 1.6;
+}
+
+/* Mobile layout */
+
+@media (max-width: 650px) {
+  .risk-page .page-content > .panel {
+    padding: 18px;
+  }
+
+  .risk-page .incident-form {
+    gap: 16px;
+  }
+}
+
+/* Risk Assessment - Section Heading */
+
+.risk-page .risk-factors-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 14px 0 4px;
+  padding: 18px 20px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid #3b82f6;
+  border-radius: 10px;
+}
+.risk-page .risk-factors-heading h3 {
+  margin: 0 0 5px;
+  color: var(--color-text);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.risk-page .risk-factors-heading p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+@media (max-width: 650px) {
+  .risk-page .risk-factors-heading {
+    padding: 14px;
+  }
+}
+.risk-page .incident-report-review {
+  padding: 22px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+}
+
+.risk-page .incident-report-review h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.risk-page .incident-report-review > .form-note {
+  margin: 0 0 18px;
+}
+
+/* Incident information grid */
+
+.risk-page .report-review-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.risk-page .report-review-grid > div {
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: rgba(100, 135, 180, 0.04);
+}
+
+.risk-page .report-review-grid strong {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.risk-page .report-review-grid p {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* Longer incident descriptions */
+
+.risk-page .report-review-detail {
+  margin-top: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: rgba(100, 135, 180, 0.04);
+}
+
+.risk-page .report-review-detail strong {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+
+.risk-page .report-review-detail p {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* Mobile layout */
+
+@media (max-width: 650px) {
+  .risk-page .incident-report-review {
+    padding: 16px;
+  }
+
+  .risk-page .report-review-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.risk-page #suggested-severity[data-severity="LOW"] {
+  color: #4ade80;
+}
+
+.risk-page #suggested-severity[data-severity="MEDIUM"] {
+  color: #facc15;
+}
+
+.risk-page #suggested-severity[data-severity="HIGH"] {
+  color: #fb923c;
+}
+
+.risk-page #suggested-severity[data-severity="CRITICAL"] {
+  color: #f87171;
+}
+
+[data-theme="light"] .risk-page #suggested-severity[data-severity="LOW"] {
+  color: #15803d;
+}
+
+[data-theme="light"] .risk-page #suggested-severity[data-severity="MEDIUM"] {
+  color: #a16207;
+}
+
+[data-theme="light"] .risk-page #suggested-severity[data-severity="HIGH"] {
+  color: #c2410c;
+}
+
+[data-theme="light"] .risk-page #suggested-severity[data-severity="CRITICAL"] {
+  color: #b91c1c;
+}
+
+.risk-page #closure-panel .incident-form > .full-width h3 {
+  margin: 0 0 14px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.risk-page #closure-panel #closure-severity {
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.risk-page #closure-panel #closure-findings,
+.risk-page #closure-panel #closure-notes {
+  margin: 8px 0 16px;
+  padding: 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.risk-page #closure-panel .reporter-summary-review {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+}
+
+.risk-page #closure-panel .reporter-summary-review h3 {
+  margin-top: 0;
+  font-size: 15px;
+}
+
+.risk-page #closure-panel #closure-public-summary {
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.risk-page #closure-panel #summary-approval-status {
+  margin: 12px 0;
+}
+
+.risk-page #closure-panel #approve-summary {
+  margin-top: 8px;
+}
+
+@media (max-width: 650px) {
+  .risk-page #closure-panel .reporter-summary-review {
+    padding: 14px;
+  }
+}

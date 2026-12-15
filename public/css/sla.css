@@ -1,0 +1,104 @@
+/* SLA Performance Dashboard */
+
+.sla-performance-panel {
+  margin-bottom: 24px;
+}
+/* Reporter Incident Details - SLA Tracking */
+
+.reporter-sla-panel {
+  margin: 20px 0;
+  padding: 20px;
+  background: #17253b;
+  border: 1px solid #304363;
+  border-radius: 10px;
+}
+
+.reporter-sla-panel h3 {
+  color: #ffffff;
+  font-size: 16px;
+  margin: 0 0 12px;
+}
+
+.reporter-sla-status {
+  font-size: 14px;
+  font-weight: 700;
+  margin: 8px 0;
+}
+
+.reporter-sla-details {
+  color: #b7c9e6;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+
+.reporter-sla-timer {
+  color: #ffffff;
+  font-size: 21px;
+  font-weight: 700;
+  margin: 12px 0;
+}
+
+.reporter-sla-status.sla-met {
+  color: #55c9a4;
+}
+
+.reporter-sla-status.sla-warning {
+  color: #f2c572;
+}
+
+.reporter-sla-status.sla-breached {
+  color: #ff7373;
+}
+
+@media (max-width: 600px) {
+  .reporter-sla-panel {
+    padding: 14px;
+  }
+
+  .reporter-sla-timer {
+    font-size: 18px;
+  }
+}
+
+/* Active SLA Monitor */
+
+.active-sla-panel {
+  margin-bottom: 24px;
+}
+
+.active-sla-panel .table-scroll {
+  margin-top: 16px;
+  overflow-x: auto;
+}
+
+.active-sla-table {
+  width: 100%;
+}
+
+.active-sla-table td,
+.active-sla-table th {
+  padding: 14px 12px;
+  vertical-align: middle;
+}
+
+.sla-monitor-within {
+  color: #55c9a4;
+  font-weight: 600;
+}
+
+.sla-monitor-warning {
+  color: #f2c572;
+  font-weight: 600;
+}
+
+.sla-monitor-breached {
+  color: #ff7373;
+  font-weight: 700;
+}
+
+/* Prevent hidden sections from occupying layout space */
+#active-sla-panel[hidden] {
+  display: none;
+}

@@ -1,0 +1,169 @@
+/* CaseVigil - Incident Activity History */
+
+.history-page {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 32px 24px;
+  min-height: 100vh;
+}
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.history-header h1 {
+  margin: 6px 0 10px;
+}
+
+.history-eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #60a5fa;
+}
+
+.history-back-link {
+  color: #93c5fd;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.history-main {
+  display: grid;
+  grid-template-columns: minmax(290px, 0.85fr) minmax(0, 1.5fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.history-main .panel {
+  min-width: 0;
+}
+
+.history-filters {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin: 20px 0;
+}
+
+.history-filters label {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.history-filters input,
+.history-filters select {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.history-incident-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 18px;
+  max-height: 650px;
+  overflow-y: auto;
+}
+
+.history-incident-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  width: 100%;
+  padding: 16px;
+  border: 1px solid #3b4a63;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.history-incident-item:hover,
+.history-incident-item:focus-visible {
+  border-color: #60a5fa;
+}
+
+.history-incident-item:focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 2px;
+}
+
+.history-incident-item.selected {
+  border-color: #60a5fa;
+  background: rgba(96, 165, 250, 0.12);
+}
+
+.history-incident-title {
+  font-size: 14px;
+}
+
+.history-incident-meta {
+  color: #a8b5ca;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.history-timeline-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.history-refresh-button {
+  padding: 10px 15px;
+  border: 1px solid #64748b;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.history-refresh-button:hover:not(:disabled) {
+  border-color: #60a5fa;
+}
+
+.history-refresh-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+[data-theme="light"] .history-incident-item {
+  border-color: #cbd5e1;
+}
+
+[data-theme="light"] .history-incident-item.selected {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+
+[data-theme="light"] .history-incident-meta {
+  color: #475569;
+}
+
+@media (max-width: 900px) {
+  .history-main {
+    grid-template-columns: 1fr;
+  }
+
+  .history-incident-list {
+    max-height: 400px;
+  }
+}
+
+@media (max-width: 600px) {
+  .history-page {
+    padding: 18px 12px;
+  }
+}

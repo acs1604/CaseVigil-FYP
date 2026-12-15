@@ -1,0 +1,128 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CaseVigil | My Tickets</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <script src="/js/theme.js" defer></script>
+    <link
+      rel="icon"
+      type="image/png"
+      href="/images/cybersecurity-threats.png"
+    />
+  </head>
+
+  <body>
+    <div class="app-layout">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="brand">
+          <img
+            src="/images/cybersecurity-threats.png"
+            alt="CaseVigil Shield"
+            class="brand-logo"
+          />
+          <div class="brand-text">
+            <h2>CaseVigil</h2>
+            <p>Incident Response System</p>
+          </div>
+        </div>
+
+        <nav class="navigation" aria-label="Main navigation">
+          <a href="/index.html" class="nav-link">Dashboard</a>
+          <a href="/tickets.html" class="nav-link active">My Tickets</a>
+          <a href="/report.html" class="nav-link">Report Incident</a>
+          <a href="/scanner.html" class="nav-link"> Security Scanner </a>
+          <a href="/investigations.html" class="nav-link">Investigations</a>
+          <a href="/risk.html" class="nav-link">Risk Assessments</a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <p>CaseVigil</p>
+          <small>Cybersecurity Incident Response System</small>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <header class="topbar">
+          <div>CaseVigil / <strong>My Tickets</strong></div>
+        </header>
+
+        <div class="page-content">
+          <div class="page-heading">
+            <p class="eyebrow">INCIDENT MANAGEMENT</p>
+            <h1>My Tickets</h1>
+            <p>View and track reported cybersecurity incidents.</p>
+          </div>
+
+          <!-- Incident Listing -->
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>Incident Records</h2>
+                <p>
+                  View, search and track your submitted cybersecurity incidents.
+                </p>
+              </div>
+            </div>
+
+            <!-- Search and Refresh -->
+            <div class="ticket-toolbar">
+              <input
+                type="search"
+                id="ticket-search"
+                placeholder="Search by ticket number, title or status"
+                aria-label="Search incidents"
+                disabled
+              />
+
+              <button
+                type="button"
+                class="secondary-button"
+                id="refresh-tickets"
+                disabled
+              >
+                Refresh
+              </button>
+            </div>
+
+            <!-- Tickets Table -->
+            <div class="table-scroll">
+              <table class="incident-table">
+                <thead>
+                  <tr>
+                    <th>Ticket Number</th>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Status</th>
+                    <th>Created</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+
+                <tbody id="tickets-body">
+                  <tr>
+                    <td colspan="6" class="empty-state">
+                      No incident records loaded. Cloudflare D1 integration is
+                      pending.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Ticket Details -->
+            <div id="ticket-details" class="ticket-details" hidden>
+              <h3>Incident Details</h3>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script src="/js/session.js" defer></script>
+    <script src="/js/tickets.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,31 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "casevigil-fyp",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-11-12",
+  "compatibility_flags": ["nodejs_compat"],
+  "triggers": {
+    "crons": ["*/5 * * * *"]
+  },
+  "vars": {
+    "BETTER_AUTH_URL": "https://casevigil-fyp.adriel1.workers.dev"
+  },
+  "assets": {
+    "directory": "./public",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "cybershield-v2-db",
+      "database_id": "4bf144eb-4d5a-4a47-aa38-acdaa9540d63"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "EVIDENCE_BUCKET",
+      "bucket_name": "cybershield-evidence",
+      "remote": false
+    }
+  ]
+}

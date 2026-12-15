@@ -1,0 +1,128 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>CaseVigil | Incident Activity History</title>
+
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/activity-history.css" />
+
+    <script src="/js/theme.js" defer></script>
+    <script src="/js/session.js" defer></script>
+    <script src="/js/activity-history.js" defer></script>
+      <link rel="icon" type="image/png" href="/images/cybersecurity-threats.png" />
+  </head>
+
+  <body>
+    <div class="history-page">
+      <header class="history-header">
+        <div>
+          <div class="history-brand">
+            <img
+              src="/images/cybersecurity-threats.png"
+              alt=""
+              class="history-brand-logo"
+            />
+
+            <span class="history-eyebrow">CASEVIGIL</span>
+          </div>
+          <h1>Incident Activity History</h1>
+          <p class="form-note">
+            Review incident reports and their recorded lifecycle activities.
+          </p>
+        </div>
+
+        <a href="/index.html" class="history-back-link"> Back to Dashboard </a>
+      </header>
+
+      <main class="history-main">
+        <!-- Incident Search and Selection -->
+        <section class="panel history-reports-panel">
+          <h2>Incident Reports</h2>
+
+          <p class="form-note">
+            Only incidents that your account is authorised to access will appear
+            here.
+          </p>
+
+          <div class="history-filters">
+            <div>
+              <label for="history-search">
+                <strong>Search Reports</strong>
+              </label>
+
+              <input
+                type="search"
+                id="history-search"
+                class="form-control"
+                placeholder="Ticket number, title or category"
+                autocomplete="off"
+              />
+            </div>
+
+            <div>
+              <label for="history-status">
+                <strong>Incident Status</strong>
+              </label>
+
+              <select id="history-status" class="form-control">
+                <option value="ALL">All Statuses</option>
+              </select>
+            </div>
+          </div>
+
+          <p
+            id="history-list-message"
+            class="form-note"
+            role="status"
+            aria-live="polite"
+          >
+            Loading incident reports...
+          </p>
+
+          <div id="history-incident-list" class="history-incident-list"></div>
+        </section>
+
+        <!-- Selected Incident Timeline -->
+        <section class="panel history-timeline-panel">
+          <div class="history-timeline-header">
+            <div>
+              <h2>Incident Activity Timeline</h2>
+
+              <p id="history-selected-ticket" class="form-note">
+                Select an incident report.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              id="history-refresh"
+              class="history-refresh-button"
+              disabled
+            >
+              Refresh Timeline
+            </button>
+          </div>
+
+          <p
+            id="history-timeline-message"
+            class="form-note"
+            role="status"
+            aria-live="polite"
+          >
+            Select an incident to view its activity history.
+          </p>
+
+          <div
+            id="history-timeline"
+            class="incident-timeline"
+            aria-label="Chronological incident activity"
+          ></div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
+
